@@ -59,7 +59,7 @@ const SB_KEY='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me=null,groups=[],tab='profile';
+let me=null,groups=[],rlines=[],tab='profile';
 let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 const W={es:{login:'Ingresar',loginSub:'Para integrantes del laboratorio.',email:'Correo',pass:'Contraseña',forgot:'Olvidé mi contraseña',noAcc:'¿No tienes cuenta?',create:'Crear cuenta',
  signupT:'Crear tu perfil',signupSub:'Tu perfil queda pendiente hasta que un administrador del laboratorio lo apruebe.',name:'Nombre completo',group:'Grupo',level:'Nivel',noGroup:'Sin grupo',
@@ -100,17 +100,22 @@ protocols:{label:'Protocolos',table:'protocols',order:'created_at.desc',student:
  f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['group_slug','Grupo','group'],['visibility','Quién lo ve','vis'],['file_path','Archivo PDF','file']]},
 topics:{label:'Temas de tesis',table:'topics',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>[r.level_es,gname(r.group_slug),r.is_open?'abierto':'cerrado'].filter(Boolean).join(' · '),
  f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['level_es','Nivel en español (ej. Magíster)','text'],['level_en','Nivel en inglés (ej. Master\'s)','text'],['group_slug','Grupo','group'],['desc_es','Descripción en español','area'],['desc_en','Descripción en inglés','area'],['sort','Orden','number'],['is_open','Abierto a postulación','bool']]},
+lines:{label:'Líneas de investigación',table:'research_lines',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>gname(r.group_slug),
+ f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['group_slug','Grupo','group'],['sort','Orden','number'],['desc_es','Descripción en español','area'],['desc_en','Descripción en inglés','area']]},
+rlinks:{label:'Enlaces de investigación',table:'research_links',order:'line_id',title:r=>r.label_es,sub:r=>[lname(r.line_id),r.kind==='news'?'Noticia':'Artículo',r.url].filter(Boolean).join(' · '),
+ f:[['line_id','Línea de investigación','line'],['kind','Tipo','kind'],['label_es','Texto del enlace en español','text'],['label_en','Texto del enlace en inglés','text'],['url','Enlace (https://... o #press para una sección de la página)','text'],['sort','Orden dentro de la línea','number']]},
 gallery:{label:'Galería',table:'gallery',order:'sort',title:r=>r.caption_es||r.image_url.split('/').pop(),sub:r=>r.published?'visible':'oculta',
  f:[['image_url','Foto','photo'],['caption_es','Descripción en español (opcional)','text'],['caption_en','Descripción en inglés (opcional)','text'],['sort','Orden','number'],['published','Visible en el sitio','bool']]},
 projects:{label:'Proyectos',table:'projects',order:'sort',title:r=>r.code+' · '+r.title_en,sub:r=>r.funder_es||'',
  f:[['code','Código','text'],['funder_es','Fondo en español','text'],['funder_en','Fondo en inglés','text'],['title_en','Título en inglés','area'],['title_es','Título en español','area'],['detail_es','Detalle en español','text'],['detail_en','Detalle en inglés','text'],['sort','Orden','number']]}};
+const lname=i=>rlines.find(x=>x.id===i)?.title_es||'';
 const gname=s=>groups.find(g=>g.slug===s)?.name_es||'';
 const say=(el,x,err)=>{el.innerHTML=`<div class="msg${err?' e':''}">${esc(x)}</div>`};
 const gopts=v=>`<option value="">${esc(t('noGroup'))}</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(lang==='en'?g.name_en:g.name_es)}</option>`).join('')}`;
 const lopts=v=>LV.map((x,i)=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(t('levels')[i])}</option>`).join('');
 const head=()=>{document.documentElement.lang=lang;$q('#lang').textContent=lang==='en'?'ES':'EN';$q('#out').textContent=t('out');$q('#site').textContent=t('site')};
 const $q=s=>document.querySelector(s);
-async function loadGroups(){const {data}=await sb.from('groups').select('slug,name_es,name_en').order('sort');groups=data||[]}
+async function loadGroups(){const [{data},{data:rl}]=await Promise.all([sb.from('groups').select('slug,name_es,name_en').order('sort'),sb.from('research_lines').select('id,title_es').order('sort')]);groups=data||[];rlines=rl||[]}
 
 function loginView(){onSign=false;head();
  app.innerHTML=`<div class="box narrow"><h1>${t('login')}</h1><p style="color:var(--mute)">${t('loginSub')}</p>
@@ -218,6 +223,7 @@ async function table(k,edit){
   const out={};
   for(const [n,,t] of c.f){const el=document.getElementById('f_'+n);
    if(t==='bool')out[n]=el.checked;
+   else if(t==='line')out[n]=Number(el.value);
    else if(t==='number')out[n]=el.value===''?null:Number(el.value);
    else if(t==='photo'||t==='file'){const fl=el.files[0];
     if(fl){const bucket=t==='photo'?'photos':'protocols';const path=`${k}/${Date.now()}-${fl.name.replace(/[^\w.-]+/g,'_')}`;
@@ -225,6 +231,7 @@ async function table(k,edit){
      out[n]=t==='photo'?sb.storage.from('photos').getPublicUrl(path).data.publicUrl:path}}
    else out[n]=el.value.trim()||null}
   const res=edit?await sb.from(c.table).update(out).eq(key,edit[key]):await sb.from(c.table).insert(out);
+  if(!res.error&&k==='lines')await loadGroups();
   res.error?say(fm,'No se pudo guardar: '+res.error.message,1):table(k)};
 }
 
@@ -232,6 +239,8 @@ function field(n,l,t,v){const id='f_'+n;
  if(t==='bool')return `<label style="display:flex;align-items:center;margin-top:20px"><input id="${id}" type="checkbox" ${v===false?'':'checked'}>${esc(l)}</label>`;
  if(t==='area')return `<div style="grid-column:1/-1"><label for="${id}">${esc(l)}</label><textarea id="${id}">${esc(v)}</textarea></div>`;
  if(t==='group')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">Sin grupo</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(g.name_es)}</option>`).join('')}</select></div>`;
+ if(t==='line')return `<div><label for="${id}">${esc(l)}</label><select id="${id}" required>${rlines.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${esc(x.title_es)}</option>`).join('')}</select></div>`;
+ if(t==='kind')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="article" ${v!=='news'?'selected':''}>Artículo</option><option value="news" ${v==='news'?'selected':''}>Noticia</option></select></div>`;
  if(t==='vis')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="members" ${v!=='public'?'selected':''}>Solo integrantes</option><option value="public" ${v==='public'?'selected':''}>Público</option></select></div>`;
  if(t==='photo'||t==='file')return `<div><label for="${id}">${esc(l)}${v?' (ya hay uno; elige otro para reemplazarlo)':''}</label><input id="${id}" type="file" accept="${t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf'}"></div>`;
  return `<div><label for="${id}">${esc(l)}</label><input id="${id}" type="${t==='number'?'number':t==='date'?'date':'text'}" value="${esc(v)}"></div>`;
