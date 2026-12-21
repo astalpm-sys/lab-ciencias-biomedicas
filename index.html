@@ -81,6 +81,15 @@ header svg{width:100%;height:auto;display:block}
 .proj .code small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px}
 .proj p{margin:4px 0 0;color:var(--mute)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}.gal a{display:block;border-radius:12px;overflow:hidden}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .3s}.gal a:hover img{transform:scale(1.03)}@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+.gal button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:none}.gal button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,20,18,.94);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 12px 24px;touch-action:pan-y}
+.lb[hidden]{display:none}.lb figure{margin:0;display:grid;justify-items:center;gap:10px;min-width:0}
+.lb img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:8px;user-select:none}
+.lb figcaption{color:#e8f2f0;font-size:.95rem;text-align:center}
+.lb button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.24)}.lb button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lb .lbx{position:absolute;top:10px;right:12px}
+@media (max-width:640px){.lb{grid-template-columns:minmax(0,1fr);padding:56px 8px 16px}.lb .lbp,.lb .lbn{position:absolute;bottom:16px}.lb .lbp{left:16px}.lb .lbn{right:16px}.lb img{max-height:calc(100dvh - 180px)}}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.vgrid figure{margin:0}.vgrid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vgrid figcaption{margin-top:8px;font-weight:500}.gal div{aspect-ratio:4/3;border-radius:12px;background:light-dark(#e3eeeb,#173a34);display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:15px}
 .nc{display:flex;flex-direction:column;gap:10px}.nc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.nc .src{font-size:13px;font-weight:600;color:var(--pink)}.nc a{color:inherit;text-decoration:none}.nc a:hover h3{text-decoration:underline}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}.pc img,.pc>span{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:light-dark(#e3eeeb,#173a34);font-family:Newsreader,serif;font-size:22px}.pc small{display:block;color:var(--mute)}.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
@@ -201,6 +210,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2 data-k="nGal">Galería</h2>
 <p class="lead" data-k="galLead">El laboratorio, los equipos y el trabajo de cada día.</p>
 <div class="gal" id="gal"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button type="button" class="lbx" id="lbx">×</button><button type="button" class="lbp" id="lbp">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="lbn" id="lbn">›</button></div>
 </div></section>
 
 <section id="protocols" class="band soft"><div class="wrap">
@@ -245,7 +255,7 @@ nGroups:"Groups",menu:"Menu",newsLead:"Lab updates and the latest from our Insta
 kick:"School of Veterinary Medicine · Universidad Santo Tomás, Talca",name:"Biomedical Sciences Research Laboratory",
 intro:"Two research groups studying cellular, molecular and reproductive mechanisms of animal and human disease. Choose a group to meet its team.",
 sMac:"macrophage",sAdo:"adenosine",sCol:"collagen",
-relT:"Related articles and news",kArt:"Article",kNews:"News",
+relT:"Related articles and news",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",lbOf:"of",lbOpen:"Enlarge photo",kArt:"Article",kNews:"News",
 resLead:"Cellular and Molecular Pathology group: five connected lines of work, from receptor pharmacology and cell biology to whole-organ physiology.",
 pubTitle:"Publications & videos",pubLead:"A current selection. Full lists on each group page and on Scopus.",vids:"Videos",
 vidEmpty:"No videos yet. Administrators and students add YouTube or Vimeo links from their account, and they appear here.",
@@ -256,7 +266,7 @@ fine:"© 2026 Biomedical Sciences Research Laboratory · Universidad Santo Tomá
 lTitle:"Member sign-in",lSub:"Accounts are created by an administrator. There is no public sign-up.",email:"Email",pass:"Password",mock:"Mock-up of what an administrator sees after signing in.",
 meet:"Meet the group →",students:"Students",year:"Year",student:"Student",thesis:"Thesis",noStud:"No students listed yet.",admin:"Admin panel",pressEmpty:"Press notes added by administrators appear here.",sample:"Sample entry. Protocols are uploaded as PDF from a member account."};
 const ES={};document.querySelectorAll('[data-k]').forEach(e=>{ES[e.dataset.k]??=e.textContent});
-Object.assign(ES,{relT:'Artículos y noticias relacionados',kArt:'Artículo',kNews:'Noticia',applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
+Object.assign(ES,{lbClose:'Cerrar',lbPrev:'Foto anterior',lbNext:'Foto siguiente',lbOf:'de',lbOpen:'Ampliar foto',relT:'Artículos y noticias relacionados',kArt:'Artículo',kNews:'Noticia',applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
 let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 const T=k=>(lang==='en'?EN:ES)[k];
 const L=v=>Array.isArray(v)?v[lang==='en'?0:1]:v;
@@ -371,7 +381,8 @@ const aform=(tid,k)=>`<form class="apply" data-topic="${tid??''}"><h4>${esc(T(ti
 <p class="full" style="margin:12px 0 0"><button class="btn" type="submit">${T('fSend')}</button></p><p class="ok" role="status"></p></form>`;
 $('topics').innerHTML=topics.map((tp,ix)=>`<details class="topic"><summary><span class="lock" style="color:var(--pink)">${esc(L(tp.level))}</span><b>${esc(L(tp.title))}</b></summary><div class="tbody"><p>${esc(L(tp.desc)||'')}</p>${aform(tp.id,ix)}</div></details>`).join('');
 $('generalForm').innerHTML=aform(null,'g');
-$('gal').innerHTML=gal.map(g=>`<a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(L(g.cap)||T('nGal'))}" loading="lazy"></a>`).join('');
+$('gal').innerHTML=gal.map((g,i)=>`<button type="button" data-lb="${i}" aria-label="${esc(T('lbOpen')+' '+(i+1))}"><img src="${esc(g.src)}" alt="${esc(L(g.cap)||T('nGal'))}" loading="lazy"></button>`).join('');
+$('lb').setAttribute('aria-label',T('nGal'));$('lbx').setAttribute('aria-label',T('lbClose'));$('lbp').setAttribute('aria-label',T('lbPrev'));$('lbn').setAttribute('aria-label',T('lbNext'));if(!$('lb').hidden)lbShow();
 $('meth').innerHTML=meth.map(m=>`<span>${esc(L(m))}</span>`).join('');
 if(gov.classList.contains('on'))showGroup(location.hash.slice(1))};
 
@@ -407,7 +418,18 @@ $('toGeneral').addEventListener('click',()=>{$('apply-general').open=true});
 $('menu').onclick=()=>{const n=document.querySelector('nav');const o=n.classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}));
 $('lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('lang',lang)}catch(e){}render()};
-const closeAll=()=>{if(gov.classList.contains('on'))history.pushState('',document.title,location.pathname+location.search);document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))};
+let lbI=0,lbFrom=null;
+function lbShow(){const g=gal[lbI];if(!g)return;$('lbi').src=g.src;$('lbi').alt=L(g.cap)||T('nGal');$('lbc').textContent=(L(g.cap)?L(g.cap)+' · ':'')+(lbI+1)+' '+T('lbOf')+' '+gal.length;$('lbp').hidden=$('lbn').hidden=gal.length<2}
+function lbOpen(i,from){lbI=i;lbFrom=from||document.activeElement;$('lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('lbx').focus()}
+function lbClose(){if($('lb').hidden)return;$('lb').hidden=true;document.body.style.overflow='';const t=lbFrom&&lbFrom.isConnected?lbFrom:document.querySelector(`#gal [data-lb="${lbI}"]`);t&&t.focus()}
+const lbGo=d=>{lbI=(lbI+d+gal.length)%gal.length;lbShow()};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)lbOpen(+b.dataset.lb,b)});
+$('lbx').onclick=lbClose;$('lbp').onclick=()=>lbGo(-1);$('lbn').onclick=()=>lbGo(1);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))lbClose()});
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();lbGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lbGo(-1)}else if(e.key==='Tab'){const f=[...$('lb').querySelectorAll('button:not([hidden])')];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
+let lbX=null;$('lb').addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(lbX===null)return;const dx=e.changedTouches[0].clientX-lbX;lbX=null;if(Math.abs(dx)>50)lbGo(dx<0?1:-1)});
+const closeAll=()=>{lbClose();if(gov.classList.contains('on'))history.pushState('',document.title,location.pathname+location.search);document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){location.hash=b.dataset.g;return}
  const d=e.target.closest('[data-dl]');if(d){dl(d.dataset.dl);return}
  if(e.target.closest('[data-close]')||e.target.classList.contains('ov'))closeAll()});
