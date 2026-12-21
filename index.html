@@ -80,6 +80,22 @@ header svg{width:100%;height:auto;display:block}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.vgrid figure{margin:0}.vgrid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vgrid figcaption{margin-top:8px;font-weight:500}.gal div{aspect-ratio:4/3;border-radius:12px;background:light-dark(#e3eeeb,#173a34);display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:15px}
 .nc{display:flex;flex-direction:column;gap:10px}.nc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.nc .src{font-size:13px;font-weight:600;color:var(--pink)}.nc a{color:inherit;text-decoration:none}.nc a:hover h3{text-decoration:underline}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}.pc img,.pc>span{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:light-dark(#e3eeeb,#173a34);font-family:Newsreader,serif;font-size:22px}.pc small{display:block;color:var(--mute)}.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.acc{display:grid;gap:10px}
+.topic{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.topic summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 20px;min-height:44px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary b{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2;grid-column:1}
+.topic summary .lock{grid-column:1;justify-self:start;margin:0}
+.topic summary::after{content:"+";grid-column:2;grid-row:1/span 2;font-size:26px;color:var(--pink);font-weight:400}
+.topic[open] summary::after{content:"−"}
+.topic .tbody{padding:0 20px 20px;border-top:1px solid var(--line)}
+.topic .tbody>p{color:var(--mute);margin:16px 0}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 16px;background:var(--soft);border-radius:10px;padding:16px}
+.apply h4{grid-column:1/-1;margin:0 0 4px;font-size:16px}
+.apply .full{grid-column:1/-1}
+.apply textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.apply .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.apply .ok{grid-column:1/-1;margin:10px 0 0;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--bg)}
 footer{background:var(--deep2);color:#d6e6e1}
@@ -196,8 +212,9 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section id="join" class="band soft"><div class="wrap">
 <h2 data-k="joinTitle">Tesis y prácticas</h2>
-<p class="lead" data-k="joinLead">Temas abiertos para estudiantes de Medicina Veterinaria y de magíster. Escribe a quien lidera el grupo contando tus intereses.</p>
-<div class="grid" id="topics"></div>
+<p class="lead"><span data-k="joinLead">Estos son proyectos de tesis y prácticas abiertos a postulación para estudiantes de Medicina Veterinaria y de magíster. Abre un tema para leer su descripción y postular con el formulario.</span> <a href="#apply-general" id="toGeneral" data-k="openApply">Ir al formulario de postulación</a></p>
+<div class="acc" id="topics"></div>
+<details class="topic" id="apply-general"><summary><span class="lock" data-k="general">Postulación general</span><b data-k="generalT">¿Te interesa otro tema o una práctica? Postula aquí</b></summary><div class="tbody" id="generalForm"></div></details>
 <h3 style="margin-top:32px" data-k="platforms">Plataformas</h3>
 <div class="chips" id="meth"></div>
 </div></section>
@@ -228,13 +245,13 @@ resLead:"Cellular and Molecular Pathology group: five connected lines of work, f
 pubTitle:"Publications & videos",pubLead:"A current selection. Full lists on each group page and on Scopus.",vids:"Videos",
 vidEmpty:"No videos yet. Administrators and students add YouTube or Vimeo links from their account, and they appear here.",
 pressTitle:"Press & outreach",protLead:"Procedures for the lab's techniques. Some are public; internal ones are visible to signed-in members only.",
-joinTitle:"Theses & internships",joinLead:"Open topics for veterinary medicine and master's students. Write to the group leader with your interests.",platforms:"Platforms",
+joinTitle:"Theses & internships",joinLead:"These thesis and internship projects are open for applications from veterinary medicine and master's students. Open a topic to read its description and apply with the form.",openApply:"Go to the application form",general:"General application",generalT:"Interested in another topic or an internship? Apply here",applyT:"Apply to this topic",fName:"Full name",fEmail:"Email",fProg:"Degree programme, year and university",fMsg:"Tell us about your interest (optional)",fSend:"Send application",fSent:"Thanks. Your application was received and the group will contact you by email.",fErr:"The application could not be sent. Please try again or write to the group leader.",platforms:"Platforms",
 gPat:"Cellular and Molecular Pathology",gRep:"Reproductive Physiology",follow:"Follow us",
 fine:"© 2026 Biomedical Sciences Research Laboratory · Universidad Santo Tomás · Talca, Chile",
 lTitle:"Member sign-in",lSub:"Accounts are created by an administrator. There is no public sign-up.",email:"Email",pass:"Password",mock:"Mock-up of what an administrator sees after signing in.",
 meet:"Meet the group →",students:"Students",year:"Year",student:"Student",thesis:"Thesis",noStud:"No students listed yet.",admin:"Admin panel",pressEmpty:"Press notes added by administrators appear here.",sample:"Sample entry. Protocols are uploaded as PDF from a member account."};
 const ES={};document.querySelectorAll('[data-k]').forEach(e=>{ES[e.dataset.k]??=e.textContent});
-Object.assign(ES,{menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
+Object.assign(ES,{applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
 let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 const T=k=>(lang==='en'?EN:ES)[k];
 const L=v=>Array.isArray(v)?v[lang==='en'?0:1]:v;
@@ -283,11 +300,12 @@ let prots=[[["Public","Público"],["Example: Masson's trichrome staining of rat 
 let projs=[["11230660","FONDECYT Iniciación","The effect of diabetes mellitus and the A2B adenosine receptor on the polarity and fibrotic function of macrophages in idiopathic pulmonary fibrosis",["Principal Investigator: Dr. Á. Torres Arévalo · Universidad Santo Tomás · Mar 2023 – Sep 2026 (completed)","Investigador Responsable: Dr. Á. Torres Arévalo · Universidad Santo Tomás · mar 2023 – sep 2026 (finalizado)"]],
 ["11240645","FONDECYT Iniciación","Valproic acid mediated pharmacological inhibition of class I/IIa HDAC downstream of TGF-beta pathway prevents podocytes de-differentiation during diabetic nephropathy",["Co-investigator: Dr. Á. Torres Arévalo · Universidad Austral de Chile (PI: Dr. Claudio Cappelli León) · Mar 2024 – Mar 2027","Coinvestigador: Dr. Á. Torres Arévalo · Universidad Austral de Chile (IR: Dr. Claudio Cappelli León) · mar 2024 – mar 2027"]],
 ["3180749",["FONDECYT Postdoctoral","FONDECYT Postdoctorado"],["Role of the A2B adenosine receptor in the infiltration capacity and myofibroblastic differentiation of monocytes/macrophages in diabetic glomerulosclerosis","Rol del receptor de adenosina A2B en la capacidad de infiltración y diferenciación miofibroblástica de monocitos/macrófagos en la glomeruloesclerosis diabética"],["Principal Investigator: Dr. Á. Torres Arévalo · Universidad Austral de Chile · Mar 2018 – Feb 2021","Investigador Responsable: Dr. Á. Torres Arévalo · Universidad Austral de Chile · mar 2018 – feb 2021"]]];
-const topics=[[["Master's","Magíster"],["RNA-seq transcriptomics","Análisis transcriptómico mediante RNA-seq"],["Global lung gene expression in diabetic rats treated with a selective A2B adenosine receptor antagonist: inflammation, tissue remodeling and fibrosis pathways.","Cambios globales en la expresión génica pulmonar de ratas diabéticas tratadas con un antagonista selectivo del receptor A2B de adenosina: vías de inflamación, remodelación tisular y fibrosis."]],
+let topics=[[["Master's","Magíster"],["RNA-seq transcriptomics","Análisis transcriptómico mediante RNA-seq"],["Global lung gene expression in diabetic rats treated with a selective A2B adenosine receptor antagonist: inflammation, tissue remodeling and fibrosis pathways.","Cambios globales en la expresión génica pulmonar de ratas diabéticas tratadas con un antagonista selectivo del receptor A2B de adenosina: vías de inflamación, remodelación tisular y fibrosis."]],
 [["Master's","Magíster"],["Histopathology and electron microscopy","Análisis histopatológico y ultraestructural"],["Structural and ultrastructural (TEM) lung changes in diabetic rats treated with an A2B antagonist.","Caracterización histopatológica y por microscopía electrónica de transmisión del pulmón de ratas diabéticas tratadas con un antagonista del receptor A2B."]],
 [["Master's","Magíster"],["Lung and kidney organoids","Organoides de pulmón y riñón"],["Tissue injury and repair in 3D models, complementing animal studies to explore fibrosis and drug responses.","Mecanismos de daño y reparación tisular en modelos tridimensionales, complementando los modelos animales para explorar la fibrosis y la respuesta a fármacos."]],
 [["DVM","Pregrado"],["Feline overweight and obesity","Sobrepeso y obesidad felina"],["Risk factors and clinical and laboratory parameters associated with overweight and obesity in domestic cats.","Factores de riesgo, parámetros clínicos y de laboratorio asociados al sobrepeso y la obesidad en gatos domésticos."]],
 [["DVM","Pregrado"],["The cat–owner bond","Vínculo gato-tutor"],["How the cat–owner bond relates to body-weight management, feeding and feline welfare.","Relación entre el vínculo gato-tutor y el manejo del peso corporal, la alimentación y el bienestar felino."]]];
+topics=topics.map(([l,t,d])=>({id:null,level:l,title:t,desc:d}));
 const meth=[["Animal models","Modelos animales"],["Molecular biology","Biología molecular"],["Macrophage isolation","Aislamiento de macrófagos"],["Flow cytometry","Citometría de flujo"],["Lung organoids","Organoides pulmonares"],["Histology & microscopy","Histología y microscopía"],["Cell culture","Cultivo celular"],["Transcriptomics / RNA-seq","Transcriptómica / RNA-seq"]];
 
 const SB_URL='https://ftbpwebfduylulqxdbcp.supabase.co',SB_KEY='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
@@ -337,7 +355,15 @@ $('vids').innerHTML=vids.length?`<div class="vgrid">${vids.map(v=>{const id=ytId
 $('presslist').innerHTML=press.map(([m,t,d,u])=>`<div class="card"><p class="note" style="margin:0 0 6px">${esc(fmt(m&&m.iso,m&&m.label))}</p><h3>${esc(L(t))}</h3><p>${esc(L(d)||'')}</p>${safeUrl(u)?`<p style="margin-top:8px"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//,'').split('/')[0])}</a></p>`:''}</div>`).join('')+`<div class="empty">${T('pressEmpty')}</div>`;
 $('protlist').innerHTML=prots.map(([a,t,f])=>`<div class="card"><span class="lock">${esc(L(a))}</span><h3>${esc(L(t))}</h3>${f?`<p><button class="btn" type="button" data-dl="${esc(f)}">${T('download')}</button></p>`:`<p>${T('sample')}</p>`}</div>`).join('');
 $('projlist').innerHTML=projs.map(([c,f,t,r])=>`<article><div class="code">${esc(c)}<small>${esc(L(f))}</small></div><div><h3>${esc(L(t))}</h3><p>${esc(L(r))}</p></div></article>`).join('');
-$('topics').innerHTML=topics.map(([l,t,d])=>`<div class="card"><span class="lock" style="color:var(--pink)">${esc(L(l))}</span><h3>${esc(L(t))}</h3><p>${esc(L(d))}</p></div>`).join('');
+const aform=(tid,k)=>`<form class="apply" data-topic="${tid??''}"><h4>${esc(T(tid==null&&k==='g'?'generalT':'applyT'))}</h4>
+<div><label for="a${k}n">${T('fName')}</label><input id="a${k}n" name="n" type="text" autocomplete="name" required maxlength="120"></div>
+<div><label for="a${k}e">${T('fEmail')}</label><input id="a${k}e" name="e" type="email" autocomplete="email" required maxlength="160"></div>
+<div class="full"><label for="a${k}p">${T('fProg')}</label><input id="a${k}p" name="p" type="text" maxlength="160"></div>
+<div class="full"><label for="a${k}m">${T('fMsg')}</label><textarea id="a${k}m" name="m" maxlength="3000"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="a${k}w">Website</label><input id="a${k}w" name="w" tabindex="-1" autocomplete="off"></div>
+<p class="full" style="margin:12px 0 0"><button class="btn" type="submit">${T('fSend')}</button></p><p class="ok" role="status"></p></form>`;
+$('topics').innerHTML=topics.map((tp,ix)=>`<details class="topic"><summary><span class="lock" style="color:var(--pink)">${esc(L(tp.level))}</span><b>${esc(L(tp.title))}</b></summary><div class="tbody"><p>${esc(L(tp.desc)||'')}</p>${aform(tp.id,ix)}</div></details>`).join('');
+$('generalForm').innerHTML=aform(null,'g');
 $('gal').innerHTML=gal.map(g=>`<a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(L(g.cap)||T('nGal'))}" loading="lazy"></a>`).join('');
 $('meth').innerHTML=meth.map(m=>`<span>${esc(L(m))}</span>`).join('');
 if(gov.classList.contains('on'))showGroup(location.hash.slice(1))};
@@ -346,8 +372,8 @@ if(gov.classList.contains('on'))showGroup(location.hash.slice(1))};
 for(const g of Object.values(groups))g.students=g.students.map(([y,n,t])=>({year:y,name:n,topic:t,current:false}));
 
 async function load(){try{
- const [G,M,N,P,V,PR,PT,PJ,PF,GA]=await Promise.all([q('groups','select=*&order=sort'),q('members','select=*&order=is_current.desc,year.desc,sort'),q('news','select=*&order=sort,posted_at.desc&limit=12'),
-  q('publications','select=*&featured=eq.true&order=year.desc'),q('videos','select=*&order=created_at.desc'),q('press','select=*&order=created_at.desc'),q('protocols','select=*&order=created_at.desc'),q('projects','select=*&order=sort'),q('profiles','select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name').catch(()=>[]),q('gallery','select=*&order=sort').catch(()=>[])]);
+ const [G,M,N,P,V,PR,PT,PJ,PF,GA,TO]=await Promise.all([q('groups','select=*&order=sort'),q('members','select=*&order=is_current.desc,year.desc,sort'),q('news','select=*&order=sort,posted_at.desc&limit=12'),
+  q('publications','select=*&featured=eq.true&order=year.desc'),q('videos','select=*&order=created_at.desc'),q('press','select=*&order=created_at.desc'),q('protocols','select=*&order=created_at.desc'),q('projects','select=*&order=sort'),q('profiles','select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name').catch(()=>[]),q('gallery','select=*&order=sort').catch(()=>[]),q('topics','select=*&is_open=eq.true&order=sort').catch(()=>[])]);
  const old=groups;groups={};
  for(const g of G){const o=old[g.slug]||{init:g.leader.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join(''),color:'#004F45',role:['Group leader','Líder del grupo'],links:[]};
   groups[g.slug]={...o,name:[g.name_en,g.name_es],lead:g.leader,mail:g.email,photo:okPhoto(g.photo_url)||o.photo||null,desc:g.desc_en||g.desc_es?[g.desc_en||g.desc_es,g.desc_es||g.desc_en]:o.desc,
@@ -358,9 +384,18 @@ async function load(){try{
  press=PR.map(p=>[{iso:p.published_on,label:p.date_label},[p.title_en,p.title_es||p.title_en],[p.summary_en,p.summary_es||p.summary_en],p.url]);
  prots=PT.map(p=>[p.visibility==='public'?['Public','Público']:['Members only','Solo integrantes'],[p.title_en,p.title_es||p.title_en],p.file_path]);
  projs=PJ.map(p=>[p.code,[p.funder_en,p.funder_es||p.funder_en],[p.title_en,p.title_es||p.title_en],[p.detail_en,p.detail_es||p.detail_en]]);
+ if(TO.length)topics=TO.map(x=>({id:x.id,level:[x.level_en||x.level_es,x.level_es||x.level_en],title:[x.title_en,x.title_es||x.title_en],desc:[x.desc_en||x.desc_es,x.desc_es||x.desc_en]}));
  if(GA.length)gal=GA.map(g=>({src:okPhoto(g.image_url),cap:[g.caption_en||g.caption_es,g.caption_es||g.caption_en]})).filter(g=>g.src);
  render()}catch(e){/* keep built-in content */}}
 
+document.addEventListener('submit',async e=>{const f=e.target.closest('form.apply');if(!f)return;e.preventDefault();
+ const ok=f.querySelector('.ok'),b=f.querySelector('button');if(f.elements.w.value){ok.textContent=T('fSent');return}
+ b.disabled=true;const tid=f.dataset.topic?Number(f.dataset.topic):null;
+ try{const r=await fetch(`${SB_URL}/rest/v1/applications`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({topic_id:tid,full_name:f.elements.n.value.trim(),email:f.elements.e.value.trim(),program:f.elements.p.value.trim()||null,message:f.elements.m.value.trim()||null,lang})});
+  if(!r.ok)throw 0;ok.textContent=T('fSent');f.reset();[...f.querySelectorAll('input,textarea,button')].forEach(x=>x.disabled=true)}
+ catch(err){ok.textContent=T('fErr');b.disabled=false}});
+$('toGeneral').addEventListener('click',()=>{$('apply-general').open=true});
 $('menu').onclick=()=>{const n=document.querySelector('nav');const o=n.classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}));
 $('lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('lang',lang)}catch(e){}render()};
