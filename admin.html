@@ -48,7 +48,7 @@ input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle;margin-rig
 </style>
 </head>
 <body>
-<header><div class="w"><b>Panel del laboratorio</b><a href="./">Ver el sitio</a><button id="out" type="button" hidden>Salir</button></div></header>
+<header><div class="w"><b>Ciencias Biomédicas</b><a href="./" id="site">Ver el sitio</a><button id="lang" type="button" aria-label="Change language">EN</button><button id="out" type="button" hidden>Salir</button></div></header>
 <main id="app"><p class="box narrow">Cargando…</p></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -59,8 +59,30 @@ const SB_KEY='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me=null,groups=[],tab='news';
-
+let me=null,groups=[],tab='profile';
+let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
+const W={es:{login:'Ingresar',loginSub:'Para integrantes del laboratorio.',email:'Correo',pass:'Contraseña',forgot:'Olvidé mi contraseña',noAcc:'¿No tienes cuenta?',create:'Crear cuenta',
+ signupT:'Crear tu perfil',signupSub:'Tu perfil queda pendiente hasta que un administrador del laboratorio lo apruebe.',name:'Nombre completo',group:'Grupo',level:'Nivel',noGroup:'Sin grupo',
+ newPass:'Contraseña (al menos 8 caracteres)',send:'Enviar solicitud',back:'Volver a ingresar',checkMail:'Revisa tu correo para confirmar la cuenta. Después ingresa aquí.',
+ badLogin:'No se pudo ingresar: revisa el correo y la contraseña.',writeMail:'Escribe primero tu correo.',resetSent:'Si el correo existe, te llegará un enlace para crear una contraseña nueva.',
+ pendT:'Solicitud pendiente',pendSub:'Un administrador revisará tu perfil. Mientras tanto puedes completar tus datos; las fotos y archivos se habilitan cuando te aprueben.',
+ rejT:'Solicitud no aprobada',rejSub:'Un administrador no aprobó esta cuenta. Si crees que es un error, escribe a quien lidera tu grupo.',
+ profT:'Mi perfil',thesisEs:'Tema de tesis o práctica (español)',thesisEn:'Tema de tesis o práctica (inglés)',bioEs:'Presentación breve (español)',bioEn:'Presentación breve (inglés)',
+ listed:'Mostrar mi perfil en el sitio',photo:'Foto de perfil',photoLater:'La foto se habilita cuando te aprueben.',save:'Guardar',saved:'Guardado.',err:'No se pudo guardar: ',
+ setPassT:'Crea tu contraseña',setPassSub:'Elige una contraseña de al menos 8 caracteres.',hello:'Hola',out:'Salir',site:'Ver el sitio',
+ levels:['Pregrado','Magíster','Doctorado','Práctica','Postdoctorado','Investigador/a','Otro']},
+en:{login:'Sign in',loginSub:'For lab members.',email:'Email',pass:'Password',forgot:'I forgot my password',noAcc:'No account yet?',create:'Create account',
+ signupT:'Create your profile',signupSub:'Your profile stays pending until a lab administrator approves it.',name:'Full name',group:'Group',level:'Level',noGroup:'No group',
+ newPass:'Password (at least 8 characters)',send:'Send request',back:'Back to sign in',checkMail:'Check your email to confirm the account, then sign in here.',
+ badLogin:'Could not sign in: check the email and password.',writeMail:'Type your email first.',resetSent:'If the email exists, you will get a link to set a new password.',
+ pendT:'Request pending',pendSub:'An administrator will review your profile. Meanwhile you can fill in your details; photos and files open once you are approved.',
+ rejT:'Request not approved',rejSub:'An administrator did not approve this account. If you think this is a mistake, write to your group leader.',
+ profT:'My profile',thesisEs:'Thesis or internship topic (Spanish)',thesisEn:'Thesis or internship topic (English)',bioEs:'Short bio (Spanish)',bioEn:'Short bio (English)',
+ listed:'Show my profile on the website',photo:'Profile photo',photoLater:'Photo upload opens once you are approved.',save:'Save',saved:'Saved.',err:'Could not save: ',
+ setPassT:'Create your password',setPassSub:'Choose a password of at least 8 characters.',hello:'Hello',out:'Sign out',site:'View site',
+ levels:['Undergraduate','Master\'s','PhD','Internship','Postdoc','Researcher','Other']}};
+const t=k=>W[lang][k];
+const LV=W.es.levels;
 const T={
 news:{label:'Noticias',table:'news',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>r.date_label+(r.published?'':' · oculta'),
  f:[['date_label','Fecha (ej. Sep 2026)','text'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['link','Enlace (opcional)','text'],['sort','Orden (1 = primera)','number'],['published','Visible en el sitio','bool']]},
@@ -79,53 +101,97 @@ protocols:{label:'Protocolos',table:'protocols',order:'created_at.desc',student:
 projects:{label:'Proyectos',table:'projects',order:'sort',title:r=>r.code+' · '+r.title_en,sub:r=>r.funder_es||'',
  f:[['code','Código','text'],['funder_es','Fondo en español','text'],['funder_en','Fondo en inglés','text'],['title_en','Título en inglés','area'],['title_es','Título en español','area'],['detail_es','Detalle en español','text'],['detail_en','Detalle en inglés','text'],['sort','Orden','number']]}};
 const gname=s=>groups.find(g=>g.slug===s)?.name_es||'';
+const say=(el,x,err)=>{el.innerHTML=`<div class="msg${err?' e':''}">${esc(x)}</div>`};
+const gopts=v=>`<option value="">${esc(t('noGroup'))}</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(lang==='en'?g.name_en:g.name_es)}</option>`).join('')}`;
+const lopts=v=>LV.map((x,i)=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(t('levels')[i])}</option>`).join('');
+const head=()=>{document.documentElement.lang=lang;$q('#lang').textContent=lang==='en'?'ES':'EN';$q('#out').textContent=t('out');$q('#site').textContent=t('site')};
+const $q=s=>document.querySelector(s);
+async function loadGroups(){const {data}=await sb.from('groups').select('slug,name_es,name_en').order('sort');groups=data||[]}
 
-const say=(el,t,err)=>{el.innerHTML=`<div class="msg${err?' e':''}">${esc(t)}</div>`};
-
-function loginView(){
- app.innerHTML=`<div class="box narrow"><h1>Ingresar</h1><p style="color:var(--mute)">Para integrantes del laboratorio. Las cuentas las crea un administrador.</p>
- <form id="lf"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
- <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
- <div class="row"><button class="btn" type="submit">Ingresar</button><button class="btn q" type="button" id="forgot">Olvidé mi contraseña</button></div></form><div id="lm"></div></div>`;
- document.getElementById('lf').onsubmit=async e=>{e.preventDefault();
-  const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
-  if(error)say(lm,'No se pudo ingresar: revisa el correo y la contraseña.',1)};
- document.getElementById('forgot').onclick=async()=>{const v=em.value.trim();if(!v){say(lm,'Escribe primero tu correo.',1);return}
-  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});
-  say(lm,error?'No se pudo enviar el correo: '+error.message:'Si el correo existe, te llegará un enlace para crear una contraseña nueva.',!!error)};
+function loginView(){onSign=false;head();
+ app.innerHTML=`<div class="box narrow"><h1>${t('login')}</h1><p style="color:var(--mute)">${t('loginSub')}</p>
+ <form id="lf"><label for="em">${t('email')}</label><input id="em" type="email" autocomplete="username" required>
+ <label for="pw">${t('pass')}</label><input id="pw" type="password" autocomplete="current-password" required>
+ <div class="row"><button class="btn" type="submit">${t('login')}</button><button class="btn q" type="button" id="forgot">${t('forgot')}</button></div></form><div id="lm"></div>
+ <p style="margin-top:20px">${t('noAcc')} <button class="btn q" type="button" id="toSign">${t('create')}</button></p></div>`;
+ $q('#lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});if(error)say(lm,t('badLogin'),1)};
+ $q('#forgot').onclick=async()=>{const v=em.value.trim();if(!v){say(lm,t('writeMail'),1);return}
+  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});say(lm,error?error.message:t('resetSent'),!!error)};
+ $q('#toSign').onclick=signupView;
 }
 
-function passwordView(){
- app.innerHTML=`<div class="box narrow"><h1>Crea tu contraseña</h1><p style="color:var(--mute)">Elige una contraseña de al menos 8 caracteres.</p>
- <form id="pf"><label for="np">Contraseña nueva</label><input id="np" type="password" autocomplete="new-password" minlength="8" required>
- <div class="row"><button class="btn" type="submit">Guardar</button></div></form><div id="pm"></div></div>`;
- document.getElementById('pf').onsubmit=async e=>{e.preventDefault();
-  const {error}=await sb.auth.updateUser({password:np.value});
-  if(error){say(pm,'No se pudo guardar: '+error.message,1);return}
-  history.replaceState(null,'',location.pathname);start()};
+let onSign=false;
+async function signupView(){onSign=true;head();await loadGroups();
+ app.innerHTML=`<div class="box narrow"><h1>${t('signupT')}</h1><p style="color:var(--mute)">${t('signupSub')}</p>
+ <form id="sf"><label for="sn">${t('name')}</label><input id="sn" type="text" autocomplete="name" required maxlength="120">
+ <label for="se">${t('email')}</label><input id="se" type="email" autocomplete="email" required>
+ <label for="sp">${t('newPass')}</label><input id="sp" type="password" autocomplete="new-password" minlength="8" required>
+ <label for="sg">${t('group')}</label><select id="sg">${gopts('')}</select>
+ <label for="sl">${t('level')}</label><select id="sl">${lopts('')}</select>
+ <div class="row"><button class="btn" type="submit">${t('send')}</button><button class="btn q" type="button" id="toLog">${t('back')}</button></div></form><div id="sm"></div></div>`;
+ $q('#toLog').onclick=loginView;
+ $q('#sf').onsubmit=async e=>{e.preventDefault();
+  const {data,error}=await sb.auth.signUp({email:se.value.trim(),password:sp.value,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:sn.value.trim(),group_slug:sg.value,level:sl.value}}});
+  if(error){say(sm,error.message,1);return}
+  if(!data.session){say(sm,t('checkMail'));$q('#sf').hidden=true;return}
+  start()};
 }
 
-async function start(){
+function passwordView(){head();
+ app.innerHTML=`<div class="box narrow"><h1>${t('setPassT')}</h1><p style="color:var(--mute)">${t('setPassSub')}</p>
+ <form id="pf"><label for="np">${t('pass')}</label><input id="np" type="password" autocomplete="new-password" minlength="8" required>
+ <div class="row"><button class="btn" type="submit">${t('save')}</button></div></form><div id="pm"></div></div>`;
+ $q('#pf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:np.value});
+  if(error){say(pm,t('err')+error.message,1);return}history.replaceState(null,'',location.pathname);start()};
+}
+
+function profileForm(box,canPhoto){
+ const r=me;
+ box.innerHTML=`<form id="mf"><div class="grid2">
+ <div><label for="m_name">${t('name')}</label><input id="m_name" type="text" maxlength="120" value="${esc(r.full_name)}"></div>
+ <div><label for="m_group">${t('group')}</label><select id="m_group">${gopts(r.group_slug)}</select></div>
+ <div><label for="m_level">${t('level')}</label><select id="m_level">${lopts(r.level)}</select></div>
+ <div>${canPhoto?`<label for="m_photo">${t('photo')}</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp">`:`<label>${t('photo')}</label><p style="color:var(--mute);margin:8px 0">${t('photoLater')}</p>`}</div>
+ <div style="grid-column:1/-1"><label for="m_tes">${t('thesisEs')}</label><textarea id="m_tes">${esc(r.thesis_es)}</textarea></div>
+ <div style="grid-column:1/-1"><label for="m_ten">${t('thesisEn')}</label><textarea id="m_ten">${esc(r.thesis_en)}</textarea></div>
+ <div style="grid-column:1/-1"><label for="m_bes">${t('bioEs')}</label><textarea id="m_bes">${esc(r.bio_es)}</textarea></div>
+ <div style="grid-column:1/-1"><label for="m_ben">${t('bioEn')}</label><textarea id="m_ben">${esc(r.bio_en)}</textarea></div>
+ <label style="display:flex;align-items:center;margin-top:16px"><input id="m_listed" type="checkbox" ${r.listed===false?'':'checked'}>${t('listed')}</label></div>
+ ${r.photo_url?`<p><img src="${esc(r.photo_url)}" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover"></p>`:''}
+ <div class="row"><button class="btn" type="submit">${t('save')}</button></div></form><div id="mm"></div>`;
+ box.querySelector('#mf').onsubmit=async e=>{e.preventDefault();const mm=box.querySelector('#mm');
+  const out={full_name:m_name.value.trim()||null,group_slug:m_group.value||null,level:m_level.value||null,thesis_es:m_tes.value.trim()||null,thesis_en:m_ten.value.trim()||null,bio_es:m_bes.value.trim()||null,bio_en:m_ben.value.trim()||null,listed:m_listed.checked};
+  const f=canPhoto&&m_photo.files[0];
+  if(f){if(f.size>3e6){say(mm,t('err')+'max 3 MB',1);return}
+   const path=`profiles/${me.id}/${Date.now()}-${f.name.replace(/[^\w.-]+/g,'_')}`;
+   const {error:ue}=await sb.storage.from('photos').upload(path,f);if(ue){say(mm,t('err')+ue.message,1);return}
+   out.photo_url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl}
+  const {data,error}=await sb.from('profiles').update(out).eq('id',me.id).select().single();
+  if(error){say(mm,t('err')+error.message,1);return}me=data;say(mm,t('saved'))};
+}
+
+async function start(){head();
  const {data:{session}}=await sb.auth.getSession();
- document.getElementById('out').hidden=!session;
+ if(session)onSign=false;
+ $q('#out').hidden=!session;
  if(!session){loginView();return}
  const {data:p}=await sb.from('profiles').select('*').eq('id',session.user.id).single();
- me=p;
- if(!me||me.role==='pending'){app.innerHTML=`<div class="box narrow"><h1>Cuenta en espera</h1><p>Un administrador tiene que activar tu cuenta.</p></div>`;return}
- const {data:g}=await sb.from('groups').select('slug,name_es').order('sort');groups=g||[];
- if(me.role!=='admin'&&!T[tab].student)tab='videos';
+ me=p;await loadGroups();
+ if(!me||me.role==='rejected'){app.innerHTML=`<div class="box narrow"><h1>${t('rejT')}</h1><p>${t('rejSub')}</p></div>`;return}
+ if(me.role==='pending'){app.innerHTML=`<div class="box"><h1>${t('pendT')}</h1><p style="color:var(--mute)">${t('pendSub')}</p><div id="pfb"></div></div>`;profileForm($q('#pfb'),false);return}
  panel();
 }
 
 function panel(){
- const keys=Object.keys(T).filter(k=>me.role==='admin'||T[k].student);
+ const keys=['profile',...Object.keys(T).filter(k=>me.role==='admin'||T[k].student)];
  if(me.role==='admin')keys.push('accounts');
- app.innerHTML=`<h1>Hola, ${esc(me.full_name||me.email)}</h1><p style="color:var(--mute)">${me.role==='admin'?'Administrador':'Estudiante: tus videos y protocolos quedan visibles cuando un administrador los aprueba.'}</p>
- <div class="tabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${k==='accounts'?'Cuentas':T[k].label}</button>`).join('')}</div><div id="pane"></div>`;
+ if(!keys.includes(tab))tab='profile';
+ const lab=k=>k==='accounts'?'Cuentas y solicitudes':k==='profile'?t('profT'):T[k].label;
+ app.innerHTML=`<h1>${t('hello')}, ${esc(me.full_name||me.email)}</h1><p style="color:var(--mute)">${me.role==='admin'?'Administrador':'Estudiante: tus videos y protocolos quedan visibles cuando un administrador los aprueba.'}</p>
+ <div class="tabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${esc(lab(k))}</button>`).join('')}</div><div id="pane"></div>`;
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;panel()});
- tab==='accounts'?accounts():table(tab);
+ if(tab==='accounts')accounts();else if(tab==='profile'){const pane=$q('#pane');pane.innerHTML='<div class="box" id="pfb"></div>';profileForm($q('#pfb'),true)}else table(tab);
 }
-
 async function table(k,edit){
  const c=T[k],pane=document.getElementById('pane'),key=c.key||'id';
  let q=sb.from(c.table).select('*');const [col,dir]=c.order.split('.');q=q.order(col,{ascending:dir!=='desc'});
@@ -170,12 +236,17 @@ function field(n,l,t,v){const id='f_'+n;
 async function accounts(){
  const pane=document.getElementById('pane');
  const {data:rows}=await sb.from('profiles').select('*').order('created_at');
- pane.innerHTML=`<div class="box"><h2>Crear cuenta</h2><p style="color:var(--mute)">Se genera un enlace de invitación. Cópialo y envíalo tú a la persona; con él crea su contraseña.</p>
+ const pend=(rows||[]).filter(x=>x.role==='pending');
+ pane.innerHTML=`<div class="box"><h2>Solicitudes pendientes (${pend.length})</h2>${pend.length?`<div class="list">${pend.map(x=>`<div class="item"><div><b>${esc(x.full_name||x.email)}</b><small>${esc(x.email)} · ${esc(gname(x.group_slug)||'sin grupo')} · ${esc(x.level||'')}</small>${x.thesis_es?`<small>${esc(x.thesis_es)}</small>`:''}</div>
+ <div class="row" style="margin:0"><button class="btn" type="button" data-ok="${esc(x.id)}">Aprobar</button><button class="btn d" type="button" data-no="${esc(x.id)}">Rechazar</button></div></div>`).join('')}</div>`:'<p style="color:var(--mute)">No hay solicitudes por revisar.</p>'}</div>
+ <div class="box"><h2>Crear cuenta</h2><p style="color:var(--mute)">Se genera un enlace de invitación. Cópialo y envíalo tú a la persona; con él crea su contraseña.</p>
  <form id="cf"><div class="grid2"><div><label for="cn">Nombre</label><input id="cn" type="text" required></div><div><label for="ce">Correo</label><input id="ce" type="email" required></div>
  ${field('cg','Grupo','group','')}<div><label for="cr">Tipo de cuenta</label><select id="cr"><option value="student">Estudiante</option><option value="admin">Administrador</option></select></div></div>
  <div class="row"><button class="btn" type="submit">Crear cuenta</button></div></form><div id="cm"></div></div>
  <div class="list">${(rows||[]).map(x=>`<div class="item"><div><b>${esc(x.full_name||x.email)}</b><small>${esc(x.email)} · ${esc(gname(x.group_slug)||'sin grupo')}</small></div>
- <div><select data-role="${esc(x.id)}" aria-label="Tipo de cuenta" ${x.id===me.id?'disabled':''}>${['admin','student','pending'].map(o=>`<option value="${o}" ${o===x.role?'selected':''}>${{admin:'Administrador',student:'Estudiante',pending:'Desactivada'}[o]}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+ <div><select data-role="${esc(x.id)}" aria-label="Tipo de cuenta" ${x.id===me.id?'disabled':''}>${['admin','student','pending','rejected'].map(o=>`<option value="${o}" ${o===x.role?'selected':''}>${{admin:'Administrador',student:'Estudiante',pending:'Pendiente',rejected:'Rechazada'}[o]}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+ pane.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{await sb.from('profiles').update({role:'student'}).eq('id',b.dataset.ok);accounts()});
+ pane.querySelectorAll('[data-no]').forEach(b=>b.onclick=async()=>{await sb.from('profiles').update({role:'rejected'}).eq('id',b.dataset.no);accounts()});
  pane.querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{await sb.from('profiles').update({role:s.value}).eq('id',s.dataset.role)});
  document.getElementById('cf').onsubmit=async e=>{e.preventDefault();const cm=document.getElementById('cm');
   const {data,error}=await sb.functions.invoke('create-member',{body:{full_name:cn.value.trim(),email:ce.value.trim(),group_slug:f_cg.value||null,role:cr.value,redirect_to:location.origin+location.pathname}});
@@ -184,7 +255,8 @@ async function accounts(){
   document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(il.value);cp.textContent='Copiado'}catch(e){il.select()}}};
 }
 
-document.getElementById('out').onclick=async()=>{await sb.auth.signOut();start()};
+$q('#out').onclick=async()=>{await sb.auth.signOut();start()};
+$q('#lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('lang',lang)}catch(e){}onSign?signupView():start()};
 sb.auth.onAuthStateChange((ev)=>{
  if(ev==='PASSWORD_RECOVERY'||(ev==='SIGNED_IN'&&/type=(invite|recovery)/.test(location.hash))){passwordView();return}
  if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(start,0)});

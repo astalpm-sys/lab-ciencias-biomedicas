@@ -77,6 +77,7 @@ header svg{width:100%;height:auto;display:block}
 .proj p{margin:4px 0 0;color:var(--mute)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.gal div{aspect-ratio:4/3;border-radius:12px;background:light-dark(#dde4f3,#1b2742);display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:15px}
 .nc{display:flex;flex-direction:column;gap:10px}.nc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.nc .src{font-size:13px;font-weight:600;color:var(--pink)}.nc a{color:inherit;text-decoration:none}.nc a:hover h3{text-decoration:underline}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}.pc img,.pc>span{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:light-dark(#dde4f3,#1b2742);font-family:Newsreader,serif;font-size:22px}.pc small{display:block;color:var(--mute)}.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--bg)}
 footer{background:var(--deep2);color:#d3dcf2}
@@ -286,6 +287,7 @@ const meth=[["Animal models","Modelos animales"],["Molecular biology","Biología
 let vids=[];
 const SB_URL='https://ftbpwebfduylulqxdbcp.supabase.co',SB_KEY='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
 const q=async(t,qs)=>{const r=await fetch(`${SB_URL}/rest/v1/${t}?${qs}`,{headers:{apikey:SB_KEY}});if(!r.ok)throw new Error(t);return r.json()};
+const okPhoto=u=>typeof u==='string'&&u.startsWith(SB_URL+'/storage/v1/object/public/photos/')?u:null;
 const safeUrl=u=>/^(https:\/\/|#)/.test(u||'')?u:'';
 // fallback news objects
 news=news.map(([d,t,h])=>({date:d,title:t,link:h,src:'lab',img:null}));
@@ -296,6 +298,7 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 const gov=$('gov');
+const pcard=m=>`<div class="pc">${m.photo?`<img src="${esc(m.photo)}" alt="">`:`<span aria-hidden="true">${esc((m.name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`}<div><b>${esc(m.name)}</b>${m.level?`<small>${esc(m.level)}</small>`:''}${L(m.topic)?`<p>${esc(L(m.topic))}</p>`:''}${m.bio&&L(m.bio)?`<p>${esc(L(m.bio))}</p>`:''}</div></div>`;
 const mtable=list=>`<table class="stack"><thead><tr><th>${T('year')}</th><th>${T('student')}</th><th>${T('thesis')}</th></tr></thead><tbody>${list.map(m=>`<tr><td data-l="${T('year')}">${esc(m.year??'')}</td><td data-l="${T('student')}">${esc(m.name)}${m.level?` <small style="color:var(--mute)">· ${esc(m.level)}</small>`:''}</td><td data-l="${T('thesis')}">${esc(L(m.topic)||'')}</td></tr>`).join('')}</tbody></table>`;
 const showGroup=k=>{const g=groups[k];if(!g){gov.classList.remove('on');return}
 const cur=g.students.filter(m=>m.current),old=g.students.filter(m=>!m.current);
@@ -304,7 +307,7 @@ $('gpane').innerHTML=`<button class="x" type="button" data-close aria-label="Clo
 <div class="head">${photo}<div><h2 id="gTitle">${esc(L(g.name))}</h2><p class="who">${esc(g.lead)} · ${esc(L(g.role))}</p>
 <p class="who">${g.mail?`<a href="mailto:${esc(g.mail)}">${esc(g.mail)}</a>`:''}${g.links.map(([t,u])=>` · <a href="${esc(u)}">${esc(t)}</a>`).join('')}</p></div></div>
 <p>${esc(L(g.desc)||'')}</p>
-<h3 style="margin-top:24px">${T('current')}</h3>${cur.length?mtable(cur):`<div class="empty">${T('noStud')}</div>`}
+<h3 style="margin-top:24px">${T('current')}</h3>${cur.length?`<div class="people">${cur.map(pcard).join('')}</div>`:`<div class="empty">${T('noStud')}</div>`}
 <h3 style="margin-top:24px">${T('former')}</h3>${old.length?mtable(old):`<div class="empty">${T('noStud')}</div>`}`;gov.classList.add('on')};
 
 const dl=async path=>{const r=await fetch(`${SB_URL}/storage/v1/object/authenticated/protocols/${path.split('/').map(encodeURIComponent).join('/')}`,{headers:{apikey:SB_KEY}});if(!r.ok)return;const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
@@ -332,12 +335,12 @@ if(gov.classList.contains('on'))showGroup(location.hash.slice(1))};
 for(const g of Object.values(groups))g.students=g.students.map(([y,n,t])=>({year:y,name:n,topic:t,current:false}));
 
 async function load(){try{
- const [G,M,N,P,V,PR,PT,PJ]=await Promise.all([q('groups','select=*&order=sort'),q('members','select=*&order=is_current.desc,year.desc,sort'),q('news','select=*&order=sort,posted_at.desc&limit=12'),
-  q('publications','select=*&featured=eq.true&order=year.desc'),q('videos','select=*&order=created_at.desc'),q('press','select=*&order=created_at.desc'),q('protocols','select=*&order=created_at.desc'),q('projects','select=*&order=sort')]);
+ const [G,M,N,P,V,PR,PT,PJ,PF]=await Promise.all([q('groups','select=*&order=sort'),q('members','select=*&order=is_current.desc,year.desc,sort'),q('news','select=*&order=sort,posted_at.desc&limit=12'),
+  q('publications','select=*&featured=eq.true&order=year.desc'),q('videos','select=*&order=created_at.desc'),q('press','select=*&order=created_at.desc'),q('protocols','select=*&order=created_at.desc'),q('projects','select=*&order=sort'),q('profiles','select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name').catch(()=>[])]);
  const old=groups;groups={};
  for(const g of G){const o=old[g.slug]||{init:g.leader.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join(''),color:'#4c6bb8',role:['Group leader','Líder del grupo'],links:[]};
   groups[g.slug]={...o,name:[g.name_en,g.name_es],lead:g.leader,mail:g.email,photo:/^https:\/\//.test(g.photo_url||'')?g.photo_url:null,desc:g.desc_en||g.desc_es?[g.desc_en||g.desc_es,g.desc_es||g.desc_en]:o.desc,
-   students:M.filter(m=>m.group_slug===g.slug).map(m=>({year:m.year,name:m.full_name,level:m.level,topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en],current:m.is_current}))}}
+   students:[...PF.filter(m=>m.group_slug===g.slug).map(m=>({name:m.full_name,level:m.level,photo:okPhoto(m.photo_url),bio:[m.bio_en||m.bio_es,m.bio_es||m.bio_en],topic:[m.thesis_en||m.thesis_es,m.thesis_es||m.thesis_en],current:true})),...M.filter(m=>m.group_slug===g.slug).map(m=>({year:m.year,name:m.full_name,level:m.level,photo:okPhoto(m.photo_url),topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en],current:m.is_current}))]}}
  if(N.length)news=N.map(n=>({date:n.date_label,title:[n.title_en,n.title_es||n.title_en],link:n.link,src:n.source,img:/^https:\/\//.test(n.image_url||'')?n.image_url:null}));
  pubs=P.map(p=>[p.year,p.title,[p.authors,p.journal].filter(Boolean).join(' · '),p.doi]);
  vids=V.filter(v=>/^https:\/\//.test(v.url)).map(v=>({title:[v.title_en,v.title_es||v.title_en],url:v.url}));
