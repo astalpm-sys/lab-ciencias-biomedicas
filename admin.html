@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#121826,#e9edf5);--mute:light-dark(#4b5568,#a9b3c6);--line:light-dark(#dfe3ec,#26324a);--soft:light-dark(#f2f5fb,#121d33);--deep:#13306b;--deep2:#0b1d45;--pink:light-dark(#c2335f,#ff7ea6);--ok:light-dark(#1f7f74,#6fd6c8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1916);--ink:light-dark(#121826,#e9edf5);--mute:light-dark(#4b5568,#a9b3c6);--line:light-dark(#dbe5e2,#23403a);--soft:light-dark(#f3f7f6,#0f231f);--deep:#004F45;--deep2:#00352E;--pink:light-dark(#9b2c2c,#f2a3a3);--ok:light-dark(#00695C,#7fd1c4)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0 0 12px;line-height:1.1}
@@ -18,7 +18,7 @@ a{color:var(--pink)}
 header{background:var(--deep2);color:#fff;padding:0 max(4vw,16px)}
 header .w{display:flex;align-items:center;gap:12px;min-height:60px;max-width:1100px;margin:0 auto}
 header b{font-family:Newsreader,serif;font-size:20px}
-header a{color:#dbe4ff;margin-left:auto}
+header a{color:#EFC986;margin-left:auto}
 header button{min-height:40px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;font:inherit;padding:0 12px;cursor:pointer}
 main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 64px}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:20px}
@@ -27,24 +27,24 @@ label{display:block;font-weight:500;margin:12px 0 6px;font-size:15px}
 input,select,textarea{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{min-height:96px;resize:vertical}
 input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle;margin-right:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:0;font:inherit;font-weight:600;background:light-dark(var(--deep),#4c6bb8);color:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:0;font:inherit;font-weight:600;background:light-dark(var(--deep),#2f8f80);color:#fff;cursor:pointer}
 .btn.q{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.d{background:transparent;color:var(--pink);border:1px solid currentColor}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
 .tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.tabs button[aria-selected=true]{background:light-dark(var(--deep),#4c6bb8);color:#fff;border-color:transparent}
+.tabs button[aria-selected=true]{background:light-dark(var(--deep),#2f8f80);color:#fff;border-color:transparent}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}
 .list{display:grid;gap:8px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .item small{display:block;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--ok)}
 .tag.w{color:var(--pink)}
-.msg{padding:10px 14px;border-radius:8px;background:light-dark(#eef7f5,#123029);margin:12px 0}
+.msg{padding:10px 14px;border-radius:8px;background:light-dark(#eef7f5,#12302a);margin:12px 0}
 .msg.e{background:light-dark(#fdecef,#3a1521)}
 .copy{display:flex;gap:8px;margin-top:8px}
 .copy input{font-size:14px}
-:focus-visible{outline:3px solid #ff7ea6;outline-offset:2px}
+:focus-visible{outline:3px solid #EFC986;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -84,8 +84,8 @@ en:{login:'Sign in',loginSub:'For lab members.',email:'Email',pass:'Password',fo
 const t=k=>W[lang][k];
 const LV=W.es.levels;
 const T={
-news:{label:'Noticias',table:'news',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>r.date_label+(r.published?'':' · oculta'),
- f:[['date_label','Fecha (ej. Sep 2026)','text'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['link','Enlace (opcional)','text'],['sort','Orden (1 = primera)','number'],['published','Visible en el sitio','bool']]},
+news:{label:'Noticias',table:'news',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>(r.published_on||r.date_label||'')+(r.source==='instagram'?' · Instagram':'')+(r.published?'':' · oculta'),
+ f:[['published_on','Fecha','date'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['link','Enlace (opcional)','text'],['image_url','Imagen (opcional)','photo'],['sort','Orden (1 = primera)','number'],['published','Visible en el sitio','bool']]},
 groups:{label:'Grupos',table:'groups',order:'sort',key:'slug',title:r=>r.name_es,sub:r=>r.leader,
  f:[['slug','Identificador (sin espacios)','text'],['name_es','Nombre en español','text'],['name_en','Nombre en inglés','text'],['leader','Líder','text'],['email','Correo','text'],['photo_url','Foto del líder','photo'],['desc_es','Descripción en español','area'],['desc_en','Descripción en inglés','area'],['sort','Orden','number']]},
 members:{label:'Integrantes',table:'members',order:'sort',title:r=>r.full_name,sub:r=>[gname(r.group_slug),r.level,r.year,r.is_current?'actual':'exintegrante'].filter(Boolean).join(' · '),
@@ -94,10 +94,12 @@ publications:{label:'Publicaciones',table:'publications',order:'year.desc',title
  f:[['year','Año','number'],['title','Título','area'],['authors','Autores','text'],['journal','Revista, volumen y páginas','text'],['doi','DOI (ej. 10.3390/...)','text'],['group_slug','Grupo','group'],['featured','Destacada en el inicio','bool']]},
 videos:{label:'Videos',table:'videos',order:'created_at.desc',student:true,approve:true,title:r=>r.title_es||r.title_en,sub:r=>r.url,
  f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['url','Enlace de YouTube o Vimeo','text'],['group_slug','Grupo','group']]},
-press:{label:'Prensa',table:'press',order:'created_at.desc',title:r=>r.title_es||r.title_en,sub:r=>r.date_label||'',
- f:[['date_label','Fecha','text'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['summary_es','Resumen en español','area'],['summary_en','Resumen en inglés','area'],['url','Enlace a la nota','text'],['image_url','Imagen','photo'],['published','Visible en el sitio','bool']]},
+press:{label:'Prensa',table:'press',order:'created_at.desc',title:r=>r.title_es||r.title_en,sub:r=>r.published_on||r.date_label||'',
+ f:[['published_on','Fecha','date'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['summary_es','Resumen en español','area'],['summary_en','Resumen en inglés','area'],['url','Enlace a la nota','text'],['image_url','Imagen','photo'],['published','Visible en el sitio','bool']]},
 protocols:{label:'Protocolos',table:'protocols',order:'created_at.desc',student:true,approve:true,title:r=>r.title_es||r.title_en,sub:r=>(r.visibility==='public'?'Público':'Solo integrantes')+(r.file_path?' · con PDF':''),
  f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['group_slug','Grupo','group'],['visibility','Quién lo ve','vis'],['file_path','Archivo PDF','file']]},
+gallery:{label:'Galería',table:'gallery',order:'sort',title:r=>r.caption_es||r.image_url.split('/').pop(),sub:r=>r.published?'visible':'oculta',
+ f:[['image_url','Foto','photo'],['caption_es','Descripción en español (opcional)','text'],['caption_en','Descripción en inglés (opcional)','text'],['sort','Orden','number'],['published','Visible en el sitio','bool']]},
 projects:{label:'Proyectos',table:'projects',order:'sort',title:r=>r.code+' · '+r.title_en,sub:r=>r.funder_es||'',
  f:[['code','Código','text'],['funder_es','Fondo en español','text'],['funder_en','Fondo en inglés','text'],['title_en','Título en inglés','area'],['title_es','Título en español','area'],['detail_es','Detalle en español','text'],['detail_en','Detalle en inglés','text'],['sort','Orden','number']]}};
 const gname=s=>groups.find(g=>g.slug===s)?.name_es||'';
@@ -230,7 +232,7 @@ function field(n,l,t,v){const id='f_'+n;
  if(t==='group')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">Sin grupo</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(g.name_es)}</option>`).join('')}</select></div>`;
  if(t==='vis')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="members" ${v!=='public'?'selected':''}>Solo integrantes</option><option value="public" ${v==='public'?'selected':''}>Público</option></select></div>`;
  if(t==='photo'||t==='file')return `<div><label for="${id}">${esc(l)}${v?' (ya hay uno; elige otro para reemplazarlo)':''}</label><input id="${id}" type="file" accept="${t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf'}"></div>`;
- return `<div><label for="${id}">${esc(l)}</label><input id="${id}" type="${t==='number'?'number':'text'}" value="${esc(v)}"></div>`;
+ return `<div><label for="${id}">${esc(l)}</label><input id="${id}" type="${t==='number'?'number':t==='date'?'date':'text'}" value="${esc(v)}"></div>`;
 }
 
 async function accounts(){
