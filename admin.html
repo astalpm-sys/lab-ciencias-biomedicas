@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del laboratorio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#121826,#e9edf5);--mute:light-dark(#4b5568,#a9b3c6);--line:light-dark(#dfe3ec,#26324a);--soft:light-dark(#f2f5fb,#121d33);--deep:#13306b;--deep2:#0b1d45;--pink:light-dark(#c2335f,#ff7ea6);--ok:light-dark(#1f7f74,#6fd6c8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0 0 12px;line-height:1.1}
+h1{font-size:28px}h2{font-size:24px}
+a{color:var(--pink)}
+header{background:var(--deep2);color:#fff;padding:0 max(4vw,16px)}
+header .w{display:flex;align-items:center;gap:12px;min-height:60px;max-width:1100px;margin:0 auto}
+header b{font-family:Newsreader,serif;font-size:20px}
+header a{color:#dbe4ff;margin-left:auto}
+header button{min-height:40px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;font:inherit;padding:0 12px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:20px}
+.narrow{max-width:440px;margin:40px auto}
+label{display:block;font-weight:500;margin:12px 0 6px;font-size:15px}
+input,select,textarea{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle;margin-right:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:0;font:inherit;font-weight:600;background:light-dark(var(--deep),#4c6bb8);color:#fff;cursor:pointer}
+.btn.q{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:transparent;color:var(--pink);border:1px solid currentColor}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:light-dark(var(--deep),#4c6bb8);color:#fff;border-color:transparent}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.item small{display:block;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--ok)}
+.tag.w{color:var(--pink)}
+.msg{padding:10px 14px;border-radius:8px;background:light-dark(#eef7f5,#123029);margin:12px 0}
+.msg.e{background:light-dark(#fdecef,#3a1521)}
+.copy{display:flex;gap:8px;margin-top:8px}
+.copy input{font-size:14px}
+:focus-visible{outline:3px solid #ff7ea6;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Panel del laboratorio</b><a href="./">Ver el sitio</a><button id="out" type="button" hidden>Salir</button></div></header>
+<main id="app"><p class="box narrow">Cargando…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB_URL='https://ftbpwebfduylulqxdbcp.supabase.co';
+const SB_KEY='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null,groups=[],tab='news';
+
+const T={
+news:{label:'Noticias',table:'news',order:'sort',title:r=>r.title_es||r.title_en,sub:r=>r.date_label+(r.published?'':' · oculta'),
+ f:[['date_label','Fecha (ej. Sep 2026)','text'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['link','Enlace (opcional)','text'],['sort','Orden (1 = primera)','number'],['published','Visible en el sitio','bool']]},
+groups:{label:'Grupos',table:'groups',order:'sort',key:'slug',title:r=>r.name_es,sub:r=>r.leader,
+ f:[['slug','Identificador (sin espacios)','text'],['name_es','Nombre en español','text'],['name_en','Nombre en inglés','text'],['leader','Líder','text'],['email','Correo','text'],['photo_url','Foto del líder','photo'],['desc_es','Descripción en español','area'],['desc_en','Descripción en inglés','area'],['sort','Orden','number']]},
+members:{label:'Integrantes',table:'members',order:'sort',title:r=>r.full_name,sub:r=>[gname(r.group_slug),r.level,r.year,r.is_current?'actual':'exintegrante'].filter(Boolean).join(' · '),
+ f:[['full_name','Nombre','text'],['group_slug','Grupo','group'],['level','Nivel (Pregrado, Magíster, Doctorado, Práctica)','text'],['year','Año','number'],['topic_es','Tema en español','area'],['topic_en','Tema en inglés','area'],['photo_url','Foto (opcional)','photo'],['is_current','Integrante actual','bool'],['sort','Orden','number']]},
+publications:{label:'Publicaciones',table:'publications',order:'year.desc',title:r=>r.title,sub:r=>r.year+' · '+(r.journal||''),
+ f:[['year','Año','number'],['title','Título','area'],['authors','Autores','text'],['journal','Revista, volumen y páginas','text'],['doi','DOI (ej. 10.3390/...)','text'],['group_slug','Grupo','group'],['featured','Destacada en el inicio','bool']]},
+videos:{label:'Videos',table:'videos',order:'created_at.desc',student:true,approve:true,title:r=>r.title_es||r.title_en,sub:r=>r.url,
+ f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['url','Enlace de YouTube o Vimeo','text'],['group_slug','Grupo','group']]},
+press:{label:'Prensa',table:'press',order:'created_at.desc',title:r=>r.title_es||r.title_en,sub:r=>r.date_label||'',
+ f:[['date_label','Fecha','text'],['title_es','Título en español','text'],['title_en','Título en inglés','text'],['summary_es','Resumen en español','area'],['summary_en','Resumen en inglés','area'],['url','Enlace a la nota','text'],['image_url','Imagen','photo'],['published','Visible en el sitio','bool']]},
+protocols:{label:'Protocolos',table:'protocols',order:'created_at.desc',student:true,approve:true,title:r=>r.title_es||r.title_en,sub:r=>(r.visibility==='public'?'Público':'Solo integrantes')+(r.file_path?' · con PDF':''),
+ f:[['title_es','Título en español','text'],['title_en','Título en inglés','text'],['group_slug','Grupo','group'],['visibility','Quién lo ve','vis'],['file_path','Archivo PDF','file']]},
+projects:{label:'Proyectos',table:'projects',order:'sort',title:r=>r.code+' · '+r.title_en,sub:r=>r.funder_es||'',
+ f:[['code','Código','text'],['funder_es','Fondo en español','text'],['funder_en','Fondo en inglés','text'],['title_en','Título en inglés','area'],['title_es','Título en español','area'],['detail_es','Detalle en español','text'],['detail_en','Detalle en inglés','text'],['sort','Orden','number']]}};
+const gname=s=>groups.find(g=>g.slug===s)?.name_es||'';
+
+const say=(el,t,err)=>{el.innerHTML=`<div class="msg${err?' e':''}">${esc(t)}</div>`};
+
+function loginView(){
+ app.innerHTML=`<div class="box narrow"><h1>Ingresar</h1><p style="color:var(--mute)">Para integrantes del laboratorio. Las cuentas las crea un administrador.</p>
+ <form id="lf"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+ <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+ <div class="row"><button class="btn" type="submit">Ingresar</button><button class="btn q" type="button" id="forgot">Olvidé mi contraseña</button></div></form><div id="lm"></div></div>`;
+ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();
+  const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
+  if(error)say(lm,'No se pudo ingresar: revisa el correo y la contraseña.',1)};
+ document.getElementById('forgot').onclick=async()=>{const v=em.value.trim();if(!v){say(lm,'Escribe primero tu correo.',1);return}
+  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});
+  say(lm,error?'No se pudo enviar el correo: '+error.message:'Si el correo existe, te llegará un enlace para crear una contraseña nueva.',!!error)};
+}
+
+function passwordView(){
+ app.innerHTML=`<div class="box narrow"><h1>Crea tu contraseña</h1><p style="color:var(--mute)">Elige una contraseña de al menos 8 caracteres.</p>
+ <form id="pf"><label for="np">Contraseña nueva</label><input id="np" type="password" autocomplete="new-password" minlength="8" required>
+ <div class="row"><button class="btn" type="submit">Guardar</button></div></form><div id="pm"></div></div>`;
+ document.getElementById('pf').onsubmit=async e=>{e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:np.value});
+  if(error){say(pm,'No se pudo guardar: '+error.message,1);return}
+  history.replaceState(null,'',location.pathname);start()};
+}
+
+async function start(){
+ const {data:{session}}=await sb.auth.getSession();
+ document.getElementById('out').hidden=!session;
+ if(!session){loginView();return}
+ const {data:p}=await sb.from('profiles').select('*').eq('id',session.user.id).single();
+ me=p;
+ if(!me||me.role==='pending'){app.innerHTML=`<div class="box narrow"><h1>Cuenta en espera</h1><p>Un administrador tiene que activar tu cuenta.</p></div>`;return}
+ const {data:g}=await sb.from('groups').select('slug,name_es').order('sort');groups=g||[];
+ if(me.role!=='admin'&&!T[tab].student)tab='videos';
+ panel();
+}
+
+function panel(){
+ const keys=Object.keys(T).filter(k=>me.role==='admin'||T[k].student);
+ if(me.role==='admin')keys.push('accounts');
+ app.innerHTML=`<h1>Hola, ${esc(me.full_name||me.email)}</h1><p style="color:var(--mute)">${me.role==='admin'?'Administrador':'Estudiante: tus videos y protocolos quedan visibles cuando un administrador los aprueba.'}</p>
+ <div class="tabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${k==='accounts'?'Cuentas':T[k].label}</button>`).join('')}</div><div id="pane"></div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;panel()});
+ tab==='accounts'?accounts():table(tab);
+}
+
+async function table(k,edit){
+ const c=T[k],pane=document.getElementById('pane'),key=c.key||'id';
+ let q=sb.from(c.table).select('*');const [col,dir]=c.order.split('.');q=q.order(col,{ascending:dir!=='desc'});
+ const {data:rows,error}=await q;
+ if(error){say(pane,'No se pudo leer: '+error.message,1);return}
+ const r=edit||{};
+ pane.innerHTML=`<div class="box"><h2>${edit?'Editar':'Agregar'} · ${esc(c.label)}</h2><form id="ef"><div class="grid2">${c.f.map(([n,l,t])=>field(n,l,t,r[n])).join('')}</div>
+ <div class="row"><button class="btn" type="submit">${edit?'Guardar cambios':'Agregar'}</button>${edit?'<button class="btn q" type="button" id="cancel">Cancelar</button>':''}</div></form><div id="fm"></div></div>
+ <div class="list">${(rows||[]).map(x=>`<div class="item"><div><b>${esc(c.title(x))}</b>${c.approve?(x.approved?'<span class="tag">aprobado</span>':'<span class="tag w">por aprobar</span>'):''}<small>${esc(c.sub(x))}</small></div>
+ <div class="row" style="margin:0">${c.approve&&me.role==='admin'&&!x.approved?`<button class="btn q" type="button" data-ap="${esc(x[key])}">Aprobar</button>`:''}${me.role==='admin'?`<button class="btn q" type="button" data-ed="${esc(x[key])}">Editar</button>`:''}${me.role==='admin'||x.created_by===me.id?`<button class="btn d" type="button" data-del="${esc(x[key])}">Borrar</button>`:''}</div></div>`).join('')||'<p style="color:var(--mute)">Aún no hay nada aquí.</p>'}</div>`;
+ const find=v=>rows.find(x=>String(x[key])===v);
+ pane.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>table(k,find(b.dataset.ed)));
+ pane.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{await sb.from(c.table).update({approved:true}).eq(key,b.dataset.ap);table(k)});
+ pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{b.outerHTML=`<button class="btn d" type="button" data-sure="${esc(b.dataset.del)}">Confirmar borrado</button>`;
+  pane.querySelector(`[data-sure="${CSS.escape(b.dataset.del)}"]`).onclick=async()=>{const x=find(b.dataset.del);
+   if(k==='protocols'&&x?.file_path)await sb.storage.from('protocols').remove([x.file_path]);
+   const {error}=await sb.from(c.table).delete().eq(key,b.dataset.del);error?say(fm,error.message,1):table(k)}});
+ if(edit)document.getElementById('cancel').onclick=()=>table(k);
+ document.getElementById('ef').onsubmit=async e=>{e.preventDefault();const fm=document.getElementById('fm');
+  const out={};
+  for(const [n,,t] of c.f){const el=document.getElementById('f_'+n);
+   if(t==='bool')out[n]=el.checked;
+   else if(t==='number')out[n]=el.value===''?null:Number(el.value);
+   else if(t==='photo'||t==='file'){const fl=el.files[0];
+    if(fl){const bucket=t==='photo'?'photos':'protocols';const path=`${k}/${Date.now()}-${fl.name.replace(/[^\w.-]+/g,'_')}`;
+     const {error:ue}=await sb.storage.from(bucket).upload(path,fl);if(ue){say(fm,'No se pudo subir el archivo: '+ue.message,1);return}
+     out[n]=t==='photo'?sb.storage.from('photos').getPublicUrl(path).data.publicUrl:path}}
+   else out[n]=el.value.trim()||null}
+  const res=edit?await sb.from(c.table).update(out).eq(key,edit[key]):await sb.from(c.table).insert(out);
+  res.error?say(fm,'No se pudo guardar: '+res.error.message,1):table(k)};
+}
+
+function field(n,l,t,v){const id='f_'+n;
+ if(t==='bool')return `<label style="display:flex;align-items:center;margin-top:20px"><input id="${id}" type="checkbox" ${v===false?'':'checked'}>${esc(l)}</label>`;
+ if(t==='area')return `<div style="grid-column:1/-1"><label for="${id}">${esc(l)}</label><textarea id="${id}">${esc(v)}</textarea></div>`;
+ if(t==='group')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">Sin grupo</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(g.name_es)}</option>`).join('')}</select></div>`;
+ if(t==='vis')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="members" ${v!=='public'?'selected':''}>Solo integrantes</option><option value="public" ${v==='public'?'selected':''}>Público</option></select></div>`;
+ if(t==='photo'||t==='file')return `<div><label for="${id}">${esc(l)}${v?' (ya hay uno; elige otro para reemplazarlo)':''}</label><input id="${id}" type="file" accept="${t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf'}"></div>`;
+ return `<div><label for="${id}">${esc(l)}</label><input id="${id}" type="${t==='number'?'number':'text'}" value="${esc(v)}"></div>`;
+}
+
+async function accounts(){
+ const pane=document.getElementById('pane');
+ const {data:rows}=await sb.from('profiles').select('*').order('created_at');
+ pane.innerHTML=`<div class="box"><h2>Crear cuenta</h2><p style="color:var(--mute)">Se genera un enlace de invitación. Cópialo y envíalo tú a la persona; con él crea su contraseña.</p>
+ <form id="cf"><div class="grid2"><div><label for="cn">Nombre</label><input id="cn" type="text" required></div><div><label for="ce">Correo</label><input id="ce" type="email" required></div>
+ ${field('cg','Grupo','group','')}<div><label for="cr">Tipo de cuenta</label><select id="cr"><option value="student">Estudiante</option><option value="admin">Administrador</option></select></div></div>
+ <div class="row"><button class="btn" type="submit">Crear cuenta</button></div></form><div id="cm"></div></div>
+ <div class="list">${(rows||[]).map(x=>`<div class="item"><div><b>${esc(x.full_name||x.email)}</b><small>${esc(x.email)} · ${esc(gname(x.group_slug)||'sin grupo')}</small></div>
+ <div><select data-role="${esc(x.id)}" aria-label="Tipo de cuenta" ${x.id===me.id?'disabled':''}>${['admin','student','pending'].map(o=>`<option value="${o}" ${o===x.role?'selected':''}>${{admin:'Administrador',student:'Estudiante',pending:'Desactivada'}[o]}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+ pane.querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{await sb.from('profiles').update({role:s.value}).eq('id',s.dataset.role)});
+ document.getElementById('cf').onsubmit=async e=>{e.preventDefault();const cm=document.getElementById('cm');
+  const {data,error}=await sb.functions.invoke('create-member',{body:{full_name:cn.value.trim(),email:ce.value.trim(),group_slug:f_cg.value||null,role:cr.value,redirect_to:location.origin+location.pathname}});
+  if(error||!data?.ok){say(cm,'No se pudo crear la cuenta: '+(data?.error||error?.message||''),1);return}
+  cm.innerHTML=`<div class="msg">Cuenta creada. Envía este enlace a la persona; vence en 24 horas.<div class="copy"><input id="il" readonly value="${esc(data.invite_link)}"><button class="btn" type="button" id="cp">Copiar</button></div></div>`;
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(il.value);cp.textContent='Copiado'}catch(e){il.select()}}};
+}
+
+document.getElementById('out').onclick=async()=>{await sb.auth.signOut();start()};
+sb.auth.onAuthStateChange((ev)=>{
+ if(ev==='PASSWORD_RECOVERY'||(ev==='SIGNED_IN'&&/type=(invite|recovery)/.test(location.hash))){passwordView();return}
+ if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(start,0)});
+if(!/type=(invite|recovery)/.test(location.hash))start();
+}
+</script>
+</body>
+</html>
