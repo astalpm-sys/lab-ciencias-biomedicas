@@ -48,6 +48,7 @@ header .logocard{margin-bottom:18px}header .logocard img{width:clamp(200px,26vw,
 footer .logocard{margin-bottom:16px}footer .logocard img{width:220px}
 .inside .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .inside .lead{margin-top:16px}
+.ivids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}.ivid{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}.ivid video{display:block;width:100%;aspect-ratio:16/9;background:#0D1424;object-fit:contain}.ivid figcaption{padding:10px 14px;font-size:15px;color:var(--mute)}
 .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
 .icard{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .icard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -231,6 +232,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section id="inside" class="band soft inside"><div class="wrap">
 <p class="eyebrow" data-k="inTitle">Dentro del laboratorio</p>
+<div class="ivids">
+<figure class="ivid"><video controls preload="none" playsinline poster="img/poster-lab-recorrido.jpg"><source src="media/lab-recorrido.mp4" type="video/mp4"></video><figcaption data-k="inv1">Recorrido por el laboratorio</figcaption></figure>
+<figure class="ivid"><video controls preload="none" playsinline muted poster="img/poster-lab-cabina.jpg"><source src="media/lab-cabina.mp4" type="video/mp4"></video><figcaption data-k="inv2">Trabajo en la cabina de bioseguridad</figcaption></figure>
+</div>
 <div class="icards">
 <figure class="icard"><img src="img/inside-culture.jpg" alt="" loading="lazy"><figcaption data-k="in1">Cultivo celular en cabina de bioseguridad</figcaption></figure>
 <figure class="icard"><img src="img/inside-uv.jpg" alt="" loading="lazy"><figcaption data-k="in2">Cabinas de bioseguridad en ciclo UV</figcaption></figure>
@@ -288,7 +293,7 @@ nGroups:"Groups",menu:"Menu",newsLead:"Lab updates and the latest from our Insta
 kick:"School of Veterinary Medicine · Universidad Santo Tomás, Talca",name:"Biomedical Sciences Research Laboratory",
 intro:"Two research groups studying cellular, molecular and reproductive mechanisms of animal and human disease. Choose a group to meet its team.",
 sMac:"macrophage",sAdo:"adenosine",sCol:"collagen",
-relT:"Related articles and news",viewPdf:"View or download (PDF)",readNote:"Read the article",inTitle:"Inside the lab",in1:"Cell culture work under a biosafety cabinet",in2:"Biosafety cabinets, UV cycle",in3:"Micropipette station",in4:"Fume hood and histology bench",in5:"Sample and reagent storage",logoAlt:"Logo of the Biomedical Sciences Research Laboratory, UST Talca",gLines:"Research lines",gPubs:"Publications",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",lbOf:"of",lbOpen:"Enlarge photo",kArt:"Article",kNews:"News",
+relT:"Related articles and news",viewPdf:"View or download (PDF)",readNote:"Read the article",inTitle:"Inside the lab",in1:"Cell culture work under a biosafety cabinet",in2:"Biosafety cabinets, UV cycle",in3:"Micropipette station",in4:"Fume hood and histology bench",in5:"Sample and reagent storage",inv1:"A walk through the lab",inv2:"Work in the biosafety cabinet",logoAlt:"Logo of the Biomedical Sciences Research Laboratory, UST Talca",gLines:"Research lines",gPubs:"Publications",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",lbOf:"of",lbOpen:"Enlarge photo",kArt:"Article",kNews:"News",
 resLead:"Cellular and Molecular Pathology group: connected lines of work, from receptor pharmacology and cell biology to whole-organ physiology.",
 pubTitle:"Publications & videos",pubLead:"A current selection. Full lists on each group page and on Scopus.",vids:"Videos",
 vidEmpty:"No videos yet. Administrators and students add YouTube or Vimeo links from their account, and they appear here.",
