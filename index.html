@@ -366,7 +366,6 @@ const safeUrl=u=>/^(https:\/\/|#|media\/[\w.-]+$)/.test(u||'')?u:'';
 const isLocalVid=u=>/^media\/[\w.-]+\.mp4$/.test(u||'');
 // fallback news objects
 news=news.map(([d,t,h],i)=>({date:['2026-09-14','2026-08-01'][i]||null,label:d,title:t,link:h,src:'lab',img:null}));
-press=press.map(([m,...r],i)=>[{iso:['2026-08-01'][i]||null,label:m},...r]);
 const fmt=(iso,label)=>{if(!/^\d{4}-\d{2}-\d{2}/.test(iso||''))return L(label)||'';const [y,m,d]=iso.slice(0,10).split('-').map(Number);
  const x=new Intl.DateTimeFormat(lang==='en'?'en-US':'es-CL',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)));return x.charAt(0).toUpperCase()+x.slice(1)};
 let vids=[['Lab video 1','Video del laboratorio 1','https://www.youtube.com/watch?v=ZflkKHsO87w'],['Lab video 2','Video del laboratorio 2','https://www.youtube.com/watch?v=1-md1OEJjdM'],['Lab video 3','Video del laboratorio 3','https://www.youtube.com/watch?v=cbjnGy2ChxY'],['Obesity, diabetes and diabetic lung disease · FONDECYT 11230660','Obesidad, diabetes y enfermedad pulmonar diabética · FONDECYT 11230660','https://www.youtube.com/watch?v=lRYJ_EvEAYw'],['Outreach video by intern Sarah Montoya','Video de divulgación de la pasante Sarah Montoya','media/video-divulgacion-sarah-montoya.mp4']].map(([e,s,u])=>({title:[e,s],url:u}));
