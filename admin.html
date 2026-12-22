@@ -257,7 +257,7 @@ async function applications(){
  if(error){say(pane,'No se pudo leer: '+error.message,1);return}
  const tn=id=>tps?.find(x=>x.id===id)?.title_es||'Postulación general';
  const st={new:'Nueva',reviewed:'Revisada',accepted:'Aceptada',declined:'No seleccionada'};
- pane.innerHTML=`<div class="box"><h2>Postulaciones (${rows.length})</h2><p style="color:var(--mute)">Llegan desde el formulario de cada tema en «Tesis y prácticas». Responde a cada persona desde tu correo.</p></div>
+ pane.innerHTML=`<div class="box"><h2>Postulaciones (${rows.length})</h2><p style="color:var(--mute)">Llegan desde el formulario de cada tema en «Ofertas de tesis y prácticas». Responde a cada persona desde tu correo.</p></div>
  <div class="list">${rows.map(x=>`<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(x.full_name)}</b> ${x.status==='new'?'<span class="tag w">nueva</span>':''}
  <small>${esc(tn(x.topic_id))} · ${new Date(x.created_at).toLocaleString('es-CL',{timeZone:'America/Santiago'})} · ${esc(x.lang==='en'?'en inglés':'en español')}</small>
  <small>${esc(x.email)}${x.program?' · '+esc(x.program):''}</small>${x.message?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc(x.message)}</p>`:''}</div>
