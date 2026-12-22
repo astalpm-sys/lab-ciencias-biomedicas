@@ -49,6 +49,7 @@ footer .logocard{margin-bottom:16px}footer .logocard img{width:220px}
 .inside .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .inside .lead{margin-top:16px}
 .ivids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}.ivid{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}.ivid video{display:block;width:100%;aspect-ratio:16/9;background:#0D1424;object-fit:contain}.ivid figcaption{padding:10px 14px;font-size:15px;color:var(--mute)}
+.people.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.people.big .pc{grid-template-columns:1fr;padding:0;overflow:hidden;gap:0}.people.big .pc img,.people.big .pc>span{width:100%;height:auto;aspect-ratio:1/1;border-radius:0;font-size:64px}.people.big .pc>div{padding:14px 16px 16px}
 .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
 .icard{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .icard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -208,7 +209,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section id="interns" class="band" hidden><div class="wrap">
 <h2 data-k="internsT">Pasantes internacionales</h2>
 <p class="lead" data-k="internsLead">Integrantes del laboratorio que trabajan con ambos grupos.</p>
-<div class="people" id="internlist"></div>
+<div class="people big" id="internlist"></div>
 </div></section>
 
 <section id="outputs" class="band"><div class="wrap">
