@@ -445,7 +445,7 @@ async function load(){try{
  if(TO.length)topics=TO.map(x=>({id:x.id,level:[x.level_en||x.level_es,x.level_es||x.level_en],title:[x.title_en,x.title_es||x.title_en],desc:[x.desc_en||x.desc_es,x.desc_es||x.desc_en]}));
  if(RL.length)lines=RL.map(x=>({g:x.group_slug,t:[x.title_en,x.title_es||x.title_en],d:[x.desc_en||x.desc_es,x.desc_es||x.desc_en],links:RK.filter(k=>k.line_id===x.id).map(k=>({k:k.kind,t:[k.label_en||k.label_es,k.label_es],u:k.url}))}));
  if(GA.length)gal=GA.map(g=>({src:okPhoto(g.image_url),cap:[g.caption_en||g.caption_es,g.caption_es||g.caption_en]})).filter(g=>g.src);
- render()}catch(e){console.error('load',e);const x=document.createElement('span');x.id='lerr';x.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';x.textContent='LOADERR '+(e&&e.stack||e);document.body.appendChild(x)}}
+ render()}catch(e){console.error('load',e)}}
 
 document.addEventListener('submit',async e=>{const f=e.target.closest('form.apply');if(!f)return;e.preventDefault();
  const ok=f.querySelector('.ok'),b=f.querySelector('button');if(f.elements.w.value){ok.textContent=T('fSent');return}
