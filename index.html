@@ -38,6 +38,18 @@ nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff;padding:0
 .menu{display:none;flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
 nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 nav b{font-family:Newsreader,serif;font-size:20px;font-weight:600;white-space:nowrap}
+nav .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+nav .brand img{width:38px;height:38px;border-radius:50%;background:#fff;padding:3px;display:block}
+.logocard{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;line-height:0}
+.logocard img{display:block;height:auto}
+header .logocard{margin-bottom:18px}header .logocard img{width:clamp(200px,26vw,300px)}
+footer .logocard{margin-bottom:16px}footer .logocard img{width:220px}
+.inside .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.inside .lead{margin-top:16px}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
+.icard{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.icard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.icard figcaption{padding:12px 16px 16px;color:var(--ink);font-size:15px;line-height:1.45}
 nav .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 nav .scroll a{color:#e3efeb;text-decoration:none;padding:10px 9px;font-size:15px;border-radius:6px;white-space:nowrap}
 nav .scroll a:hover{background:#ffffff1f;color:#fff}
@@ -153,7 +165,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </head>
 <body>
 <div class="draft" data-k="draft">Versión de prueba · algunos textos y estudiantes aún se están completando</div>
-<nav aria-label="Secciones"><div class="wrap"><b data-k="short">Ciencias Biomédicas</b>
+<nav aria-label="Secciones"><div class="wrap"><a class="brand" href="#groups"><img src="img/emblem-96.png" alt="" width="38" height="38"><b data-k="short">Ciencias Biomédicas</b></a>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks" data-k="menu">Menú</button>
 <div class="scroll" id="navlinks"><a href="#groups" data-k="nGroups">Grupos</a><a href="#news" data-k="news">Noticias</a><a href="#research" data-k="nResearch">Investigación</a><a href="#outputs" data-k="nPubs">Publicaciones</a><a href="#press" data-k="nPress">Prensa</a><a href="#gallery" data-k="nGal">Galería</a><a href="#protocols" data-k="nProt">Protocolos</a><a href="#projects" data-k="nProj">Proyectos</a><a href="#join" data-k="nJoin">Tesis</a><a href="#contact" data-k="nContact">Contacto</a></div>
 <button class="nb" id="lang" type="button" aria-label="Change language">EN</button>
@@ -166,6 +178,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <header class="band" id="groups"><div class="wrap">
 <div class="top"><div>
+<span class="logocard"><img src="img/logo-640.png" width="640" height="267" data-ka="logoAlt" alt="Logo del Laboratorio de Investigación en Ciencias Biomédicas, UST Talca"></span><br>
 <span class="kick" data-k="kick">Escuela de Medicina Veterinaria · Universidad Santo Tomás, Talca</span>
 <h1 data-k="name">Laboratorio de Investigación en Ciencias Biomédicas</h1>
 <p data-k="intro">Dos grupos de investigación que estudian mecanismos celulares, moleculares y reproductivos de la enfermedad animal y humana. Elige un grupo para conocer a su equipo.</p>
@@ -211,6 +224,16 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="grid" id="presslist"></div>
 </div></section>
 
+<section id="inside" class="band soft inside"><div class="wrap">
+<p class="eyebrow" data-k="inTitle">Dentro del laboratorio</p>
+<div class="icards">
+<figure class="icard"><img src="img/inside-culture.jpg" alt="" loading="lazy"><figcaption data-k="in1">Cultivo celular en cabina de bioseguridad</figcaption></figure>
+<figure class="icard"><img src="img/inside-uv.jpg" alt="" loading="lazy"><figcaption data-k="in2">Cabinas de bioseguridad en ciclo UV</figcaption></figure>
+<figure class="icard"><img src="img/inside-pipettes.jpg" alt="" loading="lazy"><figcaption data-k="in3">Estación de micropipetas</figcaption></figure>
+<figure class="icard"><img src="img/inside-hood.jpg" alt="" loading="lazy"><figcaption data-k="in4">Campana de extracción y mesón de histología</figcaption></figure>
+<figure class="icard"><img src="img/inside-storage.jpg" alt="" loading="lazy"><figcaption data-k="in5">Almacenamiento de muestras y reactivos</figcaption></figure>
+</div></div></section>
+
 <section id="gallery" class="band"><div class="wrap">
 <h2 data-k="nGal">Galería</h2>
 <p class="lead" data-k="galLead">El laboratorio, los equipos y el trabajo de cada día.</p>
@@ -239,7 +262,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 
 <footer id="contact" class="band"><div class="wrap">
-<div><h2 data-k="nContact">Contacto</h2>
+<div><span class="logocard"><img src="img/logo-640.png" width="640" height="267" data-ka="logoAlt" alt="Logo del Laboratorio de Investigación en Ciencias Biomédicas, UST Talca" loading="lazy"></span><h2 data-k="nContact">Contacto</h2>
 <address>Escuela de Medicina Veterinaria<br>Facultad de Recursos Naturales y Medicina Veterinaria<br>Universidad Santo Tomás, sede Talca<br>Talca, Región del Maule, Chile</address></div>
 <div><h3 data-k="gPat">Patología Celular y Molecular</h3><p>Dr. Ángelo Torres Arévalo<br><a href="mailto:atorres32@santotomas.cl">atorres32@santotomas.cl</a></p>
 <h3 data-k="gRep">Fisiología Reproductiva</h3><p>Dra. Lina María Correa Estrada<br><a href="mailto:lcorrea2@santotomas.cl">lcorrea2@santotomas.cl</a></p></div>
@@ -260,7 +283,7 @@ nGroups:"Groups",menu:"Menu",newsLead:"Lab updates and the latest from our Insta
 kick:"School of Veterinary Medicine · Universidad Santo Tomás, Talca",name:"Biomedical Sciences Research Laboratory",
 intro:"Two research groups studying cellular, molecular and reproductive mechanisms of animal and human disease. Choose a group to meet its team.",
 sMac:"macrophage",sAdo:"adenosine",sCol:"collagen",
-relT:"Related articles and news",gLines:"Research lines",gPubs:"Publications",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",lbOf:"of",lbOpen:"Enlarge photo",kArt:"Article",kNews:"News",
+relT:"Related articles and news",inTitle:"Inside the lab",in1:"Cell culture work under a biosafety cabinet",in2:"Biosafety cabinets, UV cycle",in3:"Micropipette station",in4:"Fume hood and histology bench",in5:"Sample and reagent storage",logoAlt:"Logo of the Biomedical Sciences Research Laboratory, UST Talca",gLines:"Research lines",gPubs:"Publications",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",lbOf:"of",lbOpen:"Enlarge photo",kArt:"Article",kNews:"News",
 resLead:"Cellular and Molecular Pathology group: connected lines of work, from receptor pharmacology and cell biology to whole-organ physiology.",
 pubTitle:"Publications & videos",pubLead:"A current selection. Full lists on each group page and on Scopus.",vids:"Videos",
 vidEmpty:"No videos yet. Administrators and students add YouTube or Vimeo links from their account, and they appear here.",
@@ -271,7 +294,7 @@ fine:"© 2026 Biomedical Sciences Research Laboratory · Universidad Santo Tomá
 lTitle:"Member sign-in",lSub:"Accounts are created by an administrator. There is no public sign-up.",email:"Email",pass:"Password",mock:"Mock-up of what an administrator sees after signing in.",
 meet:"Meet the group →",students:"Students",year:"Year",student:"Student",thesis:"Thesis",noStud:"No students listed yet.",admin:"Admin panel",pressEmpty:"Press notes added by administrators appear here.",sample:"Sample entry. Protocols are uploaded as PDF from a member account."};
 const ES={};document.querySelectorAll('[data-k]').forEach(e=>{ES[e.dataset.k]??=e.textContent});
-Object.assign(ES,{lbClose:'Cerrar',lbPrev:'Foto anterior',lbNext:'Foto siguiente',lbOf:'de',lbOpen:'Ampliar foto',relT:'Artículos y noticias relacionados',gLines:'Líneas de investigación',gPubs:'Publicaciones',kArt:'Artículo',kNews:'Noticia',applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
+Object.assign(ES,{logoAlt:'Logo del Laboratorio de Investigación en Ciencias Biomédicas, UST Talca',lbClose:'Cerrar',lbPrev:'Foto anterior',lbNext:'Foto siguiente',lbOf:'de',lbOpen:'Ampliar foto',relT:'Artículos y noticias relacionados',gLines:'Líneas de investigación',gPubs:'Publicaciones',kArt:'Artículo',kNews:'Noticia',applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
 let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
 const T=k=>(lang==='en'?EN:ES)[k];
 const L=v=>Array.isArray(v)?v[lang==='en'?0:1]:v;
@@ -373,6 +396,7 @@ const dl=async path=>{const r=await fetch(`${SB_URL}/storage/v1/object/authentic
 const render=()=>{
 document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'ES':'EN';
 document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(v)e.textContent=v});
+document.querySelectorAll('[data-ka]').forEach(e=>{const v=T(e.dataset.ka);if(v)e.alt=v});
 document.title=lang==='en'?'Biomedical Sciences Lab':'Laboratorio de Ciencias Biomédicas';
 rail.innerHTML=news.map(n=>`<a href="${esc(safeUrl(n.link)||'#news')}">${n.src==='instagram'?'Instagram · ':''}${esc(fmt(n.date,n.label))} · ${esc(L(n.title))}</a>`).join('');ni=0;
 $('newslist').innerHTML=news.map(n=>{const u=safeUrl(n.link);const inner=`${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy">`:''}<span class="src">${n.src==='instagram'?T('ig'):T('lab')} · ${esc(fmt(n.date,n.label))}</span><h3>${esc(L(n.title))}</h3>`;
