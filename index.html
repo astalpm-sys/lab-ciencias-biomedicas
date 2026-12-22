@@ -211,6 +211,11 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p class="lead" data-k="internsLead">Integrantes del laboratorio que trabajan con ambos grupos.</p>
 <div class="people big" id="internlist"></div>
 </div></section>
+<section id="nationals" class="band" hidden><div class="wrap">
+<h2 data-k="natT">Pasantes nacionales</h2>
+<p class="lead" data-k="natLead">Estudiantes de Chile que hicieron pasantías o prácticas en el laboratorio.</p>
+<div class="people big" id="natlist"></div>
+</div></section>
 
 <section id="outputs" class="band"><div class="wrap">
 <h2 data-k="pubTitle">Publicaciones y videos</h2>
@@ -297,7 +302,7 @@ joinTitle:"Thesis & internship opportunities",joinLead:"These thesis and interns
 gPat:"Cellular and Molecular Pathology",gRep:"Reproductive Physiology",follow:"Follow us",
 fine:"© 2026 Biomedical Sciences Research Laboratory · Universidad Santo Tomás · Talca, Chile",
 lTitle:"Member sign-in",lSub:"Accounts are created by an administrator. There is no public sign-up.",email:"Email",pass:"Password",mock:"Mock-up of what an administrator sees after signing in.",
-meet:"Meet the group →",internsT:"International interns",internsLead:"Lab members who work with both groups.",students:"Students",year:"Year",student:"Student",thesis:"Thesis",noStud:"No students listed yet.",admin:"Admin panel",pressEmpty:"Press notes added by administrators appear here.",sample:"Sample entry. Protocols are uploaded as PDF from a member account."};
+meet:"Meet the group →",internsT:"International interns",internsLead:"Lab members who work with both groups.",natT:"National interns",natLead:"Students from Chile who did internships or practicums in the lab.",students:"Students",year:"Year",student:"Student",thesis:"Thesis",noStud:"No students listed yet.",admin:"Admin panel",pressEmpty:"Press notes added by administrators appear here.",sample:"Sample entry. Protocols are uploaded as PDF from a member account."};
 const ES={};document.querySelectorAll('[data-k]').forEach(e=>{ES[e.dataset.k]??=e.textContent});
 Object.assign(ES,{viewPdf:'Ver o descargar (PDF)',logo2Alt:'Logotipo de línea del laboratorio con ave, gato, ratón, ADN y célula',readNote:'Leer la nota',logoAlt:'Logo del Laboratorio de Investigación en Ciencias Biomédicas, UST Talca',lbClose:'Cerrar',lbPrev:'Foto anterior',lbNext:'Foto siguiente',lbOf:'de',lbOpen:'Ampliar foto',relT:'Artículos y noticias relacionados',gLines:'Líneas de investigación',gPubs:'Publicaciones',kArt:'Artículo',kNews:'Noticia',applyT:'Postular a este tema',fName:'Nombre completo',fEmail:'Correo',fProg:'Carrera, año y universidad',fMsg:'Cuéntanos tu interés (opcional)',fSend:'Enviar postulación',fSent:'Gracias. Recibimos tu postulación y el grupo te escribirá por correo.',fErr:'No se pudo enviar la postulación. Inténtalo de nuevo o escribe a quien lidera el grupo.',menu:'Menú',vidEmpty:'Aún no hay videos. Administradores y estudiantes agregan enlaces de YouTube desde su cuenta y aparecen aquí.',newsLead:'Novedades del laboratorio y lo último de nuestro Instagram.',ig:'Instagram',lab:'Laboratorio',download:'Descargar PDF',watch:'Ver video',current:"Integrantes actuales",former:"Exintegrantes",meet:"Conoce el grupo →",students:"Estudiantes",year:"Año",student:"Estudiante",thesis:"Tesis",noStud:"Aún no hay estudiantes listados.",admin:"Panel de administración",pressEmpty:"Aquí aparecen las notas de prensa que agregan los administradores.",sample:"Ejemplo. Los protocolos se suben en PDF desde una cuenta de integrante."});
 let lang='es';try{lang=localStorage.getItem('lang')||'es'}catch(e){}
@@ -381,7 +386,7 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 const gov=$('gov');
-const LVL={"Pasantía internacional":"International internship"};const lv=s=>lang==='en'&&LVL[s]?LVL[s]:s;
+const LVL={"Pasantía internacional":"International internship","Pasantía nacional":"National internship"};const lv=s=>lang==='en'&&LVL[s]?LVL[s]:s;
 const pcard=m=>`<div class="pc">${m.photo?`<img src="${esc(m.photo)}" alt="">`:`<span aria-hidden="true">${esc((m.name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`}<div><b>${esc(m.name)}</b>${m.level?`<small>${esc(lv(m.level))}</small>`:''}${m.period?`<small style="white-space:nowrap">${esc(L(m.period))}</small>`:''}${L(m.topic)?`<p>${esc(L(m.topic))}</p>`:''}${m.bio&&L(m.bio)?`<p>${esc(L(m.bio))}</p>`:''}</div></div>`;
 const mtable=list=>`<table class="stack"><thead><tr><th>${T('year')}</th><th>${T('student')}</th><th>${T('thesis')}</th></tr></thead><tbody>${list.map(m=>`<tr><td data-l="${T('year')}">${esc(m.year??'')}</td><td data-l="${T('student')}">${esc(m.name)}${m.level?` <small style="color:var(--mute)">· ${esc(lv(m.level))}</small>`:''}</td><td data-l="${T('thesis')}">${esc(L(m.topic)||'')}</td></tr>`).join('')}</tbody></table>`;
 const lineHTML=({t,d,links})=>{const ls=links.filter(x=>safeUrl(x.u));return `<div class="line"><h3>${esc(L(t))}</h3><p>${esc(L(d))}</p>${ls.length?`<div class="rl"><h4>${T('relT')}</h4><ul>${ls.map(x=>`<li><span class="k">${T(x.k==='news'?'kNews':'kArt')}</span><a href="${esc(x.u)}"${x.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(L(x.t))}</a></li>`).join('')}</ul></div>`:''}</div>`};
@@ -401,9 +406,9 @@ ${(()=>{const gp=pubs.filter(p=>p[4]===k);return gp.length?`<h3 style="margin-to
 
 const dl=async path=>{const r=await fetch(`${SB_URL}/storage/v1/object/authenticated/protocols/${path.split('/').map(encodeURIComponent).join('/')}`,{headers:{apikey:SB_KEY}});if(!r.ok)return;const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
 
-let interns=[];
+let interns=[],nationals=[];
 const render=()=>{
-$('internlist').innerHTML=interns.map(pcard).join('');$('interns').hidden=!interns.length;
+$('internlist').innerHTML=interns.map(pcard).join('');$('interns').hidden=!interns.length;$('natlist').innerHTML=nationals.map(pcard).join('');$('nationals').hidden=!nationals.length;
 document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'ES':'EN';
 document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(v)e.textContent=v});
 document.querySelectorAll('[data-ka]').forEach(e=>{const v=T(e.dataset.ka);if(v)e.alt=v});
@@ -452,7 +457,7 @@ function apply(D){
  if(TO.length)topics=TO.map(x=>({id:x.id,level:[x.level_en||x.level_es,x.level_es||x.level_en],title:[x.title_en,x.title_es||x.title_en],desc:[x.desc_en||x.desc_es,x.desc_es||x.desc_en]}));
  if(RL.length)lines=RL.map(x=>({g:x.group_slug,t:[x.title_en,x.title_es||x.title_en],d:[x.desc_en||x.desc_es,x.desc_es||x.desc_en],links:RK.filter(k=>k.line_id===x.id).map(k=>({k:k.kind,t:[k.label_en||k.label_es,k.label_es],u:k.url}))}));
  if(GA.length)gal=GA.map(g=>({src:okPhoto(g.image_url),cap:[g.caption_en||g.caption_es,g.caption_es||g.caption_en]})).filter(g=>g.src);
- interns=M.filter(m=>!m.group_slug).map(m=>({name:m.full_name,level:m.level,period:m.period_es||m.period_en?[m.period_en||m.period_es,m.period_es||m.period_en]:null,photo:okPhoto(m.photo_url),topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en]}));
+ const toI=m=>({name:m.full_name,level:m.level,period:m.period_es||m.period_en?[m.period_en||m.period_es,m.period_es||m.period_en]:null,photo:okPhoto(m.photo_url),topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en]});nationals=M.filter(m=>!m.group_slug&&m.level==='Pasantía nacional').map(toI);interns=M.filter(m=>!m.group_slug&&m.level!=='Pasantía nacional').map(m=>({name:m.full_name,level:m.level,period:m.period_es||m.period_en?[m.period_en||m.period_es,m.period_es||m.period_en]:null,photo:okPhoto(m.photo_url),topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en]}));
  render();if(gov.classList.contains('on'))showGroup(location.hash.slice(1))}
 async function liveData(){
  const QS={groups:'select=*&order=sort',members:'select=*&order=is_current.desc,year.desc,sort',news:'select=*&order=sort,posted_at.desc&limit=12',publications:'select=*&order=year.desc,id',videos:'select=*&order=created_at.desc',press:'select=*&published=eq.true&order=published_on.desc.nullslast',protocols:'select=*&order=created_at.desc',projects:'select=*&order=sort',profiles:'select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name',gallery:'select=*&order=sort',topics:'select=*&is_open=eq.true&order=sort',research_lines:'select=*&order=sort',research_links:'select=*&order=sort'};
