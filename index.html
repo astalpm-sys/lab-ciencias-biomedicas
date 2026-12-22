@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#004F45">
+<meta name="theme-color" content="#0D1424">
 <script>document.documentElement.classList.add('loading');setTimeout(()=>document.documentElement.classList.remove('loading'),1500)</script>
 <style>html.loading body{opacity:0}body{transition:opacity .2s}</style>
 <title>Laboratorio de Ciencias Biomédicas</title>
@@ -18,9 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a1916);--ink:light-dark(#121826,#e9edf5);--mute:light-dark(#4b5568,#a9b3c6);
---deep:#004F45;--deep2:#00352E;--gold:#EFC986;--pink:light-dark(#00695C,#EFC986);--teal:light-dark(#00695C,#7fd1c4);--hi:light-dark(#004F45,#8fd3c6);
---line:light-dark(#dbe5e2,#23403a);--soft:light-dark(#f3f7f6,#0f231f)}
+--bg:light-dark(#ffffff,#0a101d);--ink:light-dark(#0D1424,#e9eef5);--mute:light-dark(#46607F,#a9b9cc);
+--deep:#22334F;--deep2:#0D1424;--gold:#C3D3E0;--pink:light-dark(#22334F,#C3D3E0);--teal:light-dark(#22334F,#C3D3E0);--hi:light-dark(#22334F,#C3D3E0);
+--line:light-dark(#dde6ee,#22334F);--soft:light-dark(#F4F8FB,#111a2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -31,11 +31,11 @@ h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
 h3{font-size:22px;margin-bottom:6px}
 p{margin:0 0 12px}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #EFC986;outline-offset:2px}
+:focus-visible{outline:3px solid #C3D3E0;outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,6vw,80px);padding-left:clamp(16px,5vw,64px);padding-right:clamp(16px,5vw,64px)}
 .lead{color:var(--mute);font-size:18px;max-width:62ch;margin-bottom:28px}
-.draft{background:#fff4c2;color:#4a3b00;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.draft{background:#C3D3E0;color:#0D1424;font-size:14px;padding:8px max(5vw,16px);text-align:center}
 nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff;padding:0 clamp(16px,5vw,64px)}
 .menu{display:none;flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
 nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
@@ -53,41 +53,41 @@ footer .logocard{margin-bottom:16px}footer .logocard img{width:220px}
 .icard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .icard figcaption{padding:12px 16px 16px;color:var(--ink);font-size:15px;line-height:1.45}
 nav .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav .scroll a{color:#e3efeb;text-decoration:none;padding:10px 9px;font-size:15px;border-radius:6px;white-space:nowrap}
+nav .scroll a{color:#dbe5ef;text-decoration:none;padding:10px 9px;font-size:15px;border-radius:6px;white-space:nowrap}
 nav .scroll a:hover{background:#ffffff1f;color:#fff}
 .nb{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:15px;font-weight:600}
-.ticker{background:var(--gold);color:#1d2a26;padding:0 clamp(16px,5vw,64px)}
+.ticker{background:var(--gold);color:#0D1424;padding:0 clamp(16px,5vw,64px)}
 .ticker .wrap{display:flex;align-items:center;gap:12px;min-height:52px}
 .ticker strong{flex:none;font-size:14px;background:#00000026;padding:4px 10px;border-radius:999px}
 .ticker .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
-.ticker .rail a{flex:0 0 100%;scroll-snap-align:start;color:#1d2a26;text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker button{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:#00000018;color:#1d2a26;font-size:18px}
+.ticker .rail a{flex:0 0 100%;scroll-snap-align:start;color:#0D1424;text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker button{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:#00000018;color:#0D1424;font-size:18px}
 header{background:linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%);color:#fff}
 header .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
 header h1{font-size:clamp(34px,4.8vw,52px);margin:8px 0 14px}
-header .kick{color:#EFC986;font-weight:500}
-header p{color:#d6e6e1;font-size:18px;max-width:54ch;margin:0}
+header .kick{color:#C3D3E0;font-weight:500}
+header p{color:#C3D3E0;font-size:18px;max-width:54ch;margin:0}
 header svg{width:100%;height:auto;display:block}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:clamp(28px,4vw,48px)}
 .g{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;text-align:left;background:#ffffff12;border:1px solid #ffffff2e;border-radius:16px;padding:20px;color:#fff;width:100%}
 .g:hover{background:#ffffff1f}
 .ph{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:Newsreader,serif;font-size:40px;color:#fff;border:3px solid #ffffff66}
 .g h3{font-size:24px;margin:0 0 4px}
-.g span{display:block;color:#cfe3dd;font-size:15px}
-.g em{display:inline-block;margin-top:10px;font-style:normal;font-weight:600;color:#EFC986;font-size:15px}
+.g span{display:block;color:#C3D3E0;font-size:15px}
+.g em{display:inline-block;margin-top:10px;font-style:normal;font-weight:600;color:#C3D3E0;font-size:15px}
 .soft{background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
-.line{padding:20px 0;border-top:2px solid light-dark(var(--deep),#2f8f80)}
+.line{padding:20px 0;border-top:2px solid light-dark(var(--deep),#46607F)}
 .line p{color:var(--mute);margin:0}
-.rl{margin-top:14px}.rl h4{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:light-dark(var(--deep),#9fd8cc)}
+.rl{margin-top:14px}.rl h4{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:light-dark(var(--deep),#C3D3E0)}
 .rl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rl li{font-size:.92rem;line-height:1.4}
-.rl a{color:light-dark(var(--deep),#9fd8cc);text-underline-offset:3px}
-.rl .k{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;background:light-dark(#e6f0ee,#1b3a35);color:light-dark(var(--deep),#cfeee7);vertical-align:1px}
+.rl a{color:light-dark(var(--deep),#C3D3E0);text-underline-offset:3px}
+.rl .k{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;background:light-dark(#e7eef5,#22334F);color:light-dark(var(--deep),#C3D3E0);vertical-align:1px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px}
 .card p{color:var(--mute);margin:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.tabs button[aria-selected=true]{background:light-dark(var(--deep),#2f8f80);border-color:transparent;color:#fff}
+.tabs button[aria-selected=true]{background:light-dark(var(--deep),#46607F);border-color:transparent;color:#fff}
 .pubs{list-style:none;padding:0;margin:0}
 .pubs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .pubs .y{font-family:Newsreader,serif;font-size:24px;font-weight:600;color:var(--hi)}
@@ -104,16 +104,16 @@ header svg{width:100%;height:auto;display:block}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(0,20,18,.94);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 12px 24px;touch-action:pan-y}
 .lb[hidden]{display:none}.lb figure{margin:0;display:grid;justify-items:center;gap:10px;min-width:0}
 .lb img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:8px;user-select:none}
-.lb figcaption{color:#e8f2f0;font-size:.95rem;text-align:center}
+.lb figcaption{color:#F4F8FB;font-size:.95rem;text-align:center}
 .lb button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer}
 .lb button:hover{background:rgba(255,255,255,.24)}.lb button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lb .lbx{position:absolute;top:10px;right:12px}
 @media (max-width:640px){.lb{grid-template-columns:minmax(0,1fr);padding:56px 8px 16px}.lb .lbp,.lb .lbn{position:absolute;bottom:16px}.lb .lbp{left:16px}.lb .lbn{right:16px}.lb img{max-height:calc(100dvh - 180px)}}
 .pimg{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:12px;display:block}
 .vgrid video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.vgrid figure{margin:0}.vgrid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vgrid figcaption{margin-top:8px;font-weight:500}.gal div{aspect-ratio:4/3;border-radius:12px;background:light-dark(#e3eeeb,#173a34);display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:15px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}.vgrid figure{margin:0}.vgrid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vgrid figcaption{margin-top:8px;font-weight:500}.gal div{aspect-ratio:4/3;border-radius:12px;background:light-dark(#dde6ee,#162238);display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:15px}
 .nc{display:flex;flex-direction:column;gap:10px}.nc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.nc .src{font-size:13px;font-weight:600;color:var(--pink)}.nc a{color:inherit;text-decoration:none}.nc a:hover h3{text-decoration:underline}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}.pc img,.pc>span{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:light-dark(#e3eeeb,#173a34);font-family:Newsreader,serif;font-size:22px}.pc small{display:block;color:var(--mute)}.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}.pc img,.pc>span{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:light-dark(#dde6ee,#162238);font-family:Newsreader,serif;font-size:22px}.pc small{display:block;color:var(--mute)}.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .acc{display:grid;gap:10px}
 .topic{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .topic summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 20px;min-height:44px}
@@ -132,12 +132,12 @@ header svg{width:100%;height:auto;display:block}
 .apply .ok{grid-column:1/-1;margin:10px 0 0;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--bg)}
-footer{background:var(--deep2);color:#d6e6e1}
+footer{background:var(--deep2);color:#C3D3E0}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
 footer h2,footer h3{color:#fff}
-footer a{color:#EFC986}
+footer a{color:#C3D3E0}
 footer address{font-style:normal}
-footer .fine{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;font-size:14px;color:#a9c7bf}
+footer .fine{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;font-size:14px;color:#7E99B3}
 .ov{position:fixed;inset:0;z-index:20;background:#060c1ccc;display:none;align-items:flex-start;justify-content:center;padding:clamp(12px,4vw,48px) 16px;overflow-y:auto}
 .ov.on{display:flex}
 .pane{background:var(--bg);color:var(--ink);border-radius:16px;max-width:860px;width:100%;padding:clamp(20px,4vw,40px);position:relative}
@@ -153,7 +153,7 @@ td:first-child{white-space:nowrap;font-weight:600}
 .note{font-size:14px;color:var(--mute);margin-top:12px}
 label{display:block;font-weight:500;margin:12px 0 6px}
 input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;border:0;background:light-dark(var(--deep),#2f8f80);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;border:0;background:light-dark(var(--deep),#46607F);color:#fff}
 .adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
 .adm div{border:1px solid var(--line);border-radius:12px;padding:16px}
 .adm b{display:block;margin-bottom:4px}
@@ -188,17 +188,17 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p data-k="intro">Dos grupos de investigación que estudian mecanismos celulares, moleculares y reproductivos de la enfermedad animal y humana. Elige un grupo para conocer a su equipo.</p>
 </div>
 <svg viewBox="0 0 520 360" role="img" aria-label="Lung alveoli, macrophages and collagen fibres">
-<defs><radialGradient id="al" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#1f7a6c"/><stop offset="1" stop-color="#004F45"/></radialGradient>
-<radialGradient id="mac" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f6e2b8"/><stop offset="1" stop-color="#d9a94e"/></radialGradient>
-<radialGradient id="m2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9fe3d8"/><stop offset="1" stop-color="#2a9d8f"/></radialGradient></defs>
-<g fill="url(#al)" stroke="#5fb3a3" stroke-width="2"><circle cx="150" cy="130" r="92"/><circle cx="310" cy="100" r="78"/><circle cx="400" cy="230" r="88"/><circle cx="230" cy="260" r="90"/><circle cx="80" cy="290" r="58"/></g>
-<g fill="#00352E" opacity=".55"><circle cx="150" cy="130" r="66"/><circle cx="310" cy="100" r="54"/><circle cx="400" cy="230" r="62"/><circle cx="230" cy="260" r="64"/><circle cx="80" cy="290" r="38"/></g>
-<g fill="none" stroke="#EFC986" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 210 C120 190 170 230 250 200 S380 180 510 150"/><path d="M20 240 C110 225 180 265 260 235 S400 220 510 185"/></g>
-<g><ellipse cx="160" cy="140" rx="30" ry="24" fill="url(#mac)"/><circle cx="152" cy="136" r="9" fill="#7a5a1c"/></g>
-<g><ellipse cx="398" cy="226" rx="32" ry="25" fill="url(#m2)"/><circle cx="390" cy="222" r="9" fill="#11534b"/></g>
-<g><ellipse cx="236" cy="270" rx="26" ry="21" fill="url(#mac)"/><circle cx="230" cy="267" r="8" fill="#7a5a1c"/></g>
-<g fill="#ffd166"><circle cx="300" cy="170" r="6"/><circle cx="318" cy="180" r="4"/><circle cx="288" cy="186" r="5"/></g>
-<g font-family="Inter,sans-serif" font-size="14" fill="#f4ead2"><text x="196" y="104" data-k="sMac">macrófago</text><text x="330" y="164" data-k="sAdo">adenosina</text><text x="16" y="184" data-k="sCol">colágeno</text></g>
+<defs><radialGradient id="al" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#46607F"/><stop offset="1" stop-color="#22334F"/></radialGradient>
+<radialGradient id="mac" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#C3D3E0"/><stop offset="1" stop-color="#7E99B3"/></radialGradient>
+<radialGradient id="m2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#C3D3E0"/></radialGradient></defs>
+<g fill="url(#al)" stroke="#7E99B3" stroke-width="2"><circle cx="150" cy="130" r="92"/><circle cx="310" cy="100" r="78"/><circle cx="400" cy="230" r="88"/><circle cx="230" cy="260" r="90"/><circle cx="80" cy="290" r="58"/></g>
+<g fill="#0D1424" opacity=".55"><circle cx="150" cy="130" r="66"/><circle cx="310" cy="100" r="54"/><circle cx="400" cy="230" r="62"/><circle cx="230" cy="260" r="64"/><circle cx="80" cy="290" r="38"/></g>
+<g fill="none" stroke="#C3D3E0" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 210 C120 190 170 230 250 200 S380 180 510 150"/><path d="M20 240 C110 225 180 265 260 235 S400 220 510 185"/></g>
+<g><ellipse cx="160" cy="140" rx="30" ry="24" fill="url(#mac)"/><circle cx="152" cy="136" r="9" fill="#22334F"/></g>
+<g><ellipse cx="398" cy="226" rx="32" ry="25" fill="url(#m2)"/><circle cx="390" cy="222" r="9" fill="#22334F"/></g>
+<g><ellipse cx="236" cy="270" rx="26" ry="21" fill="url(#mac)"/><circle cx="230" cy="267" r="8" fill="#22334F"/></g>
+<g fill="#F4F8FB"><circle cx="300" cy="170" r="6"/><circle cx="318" cy="180" r="4"/><circle cx="288" cy="186" r="5"/></g>
+<g font-family="Inter,sans-serif" font-size="14" fill="#F4F8FB"><text x="196" y="104" data-k="sMac">macrófago</text><text x="330" y="164" data-k="sAdo">adenosina</text><text x="16" y="184" data-k="sCol">colágeno</text></g>
 </svg></div>
 <div class="groups" id="gcards"></div>
 </div></header>
@@ -307,7 +307,7 @@ let news=[["Sep 2026",["New paper in IJMS: A2BAR antagonism mitigates pulmonary 
 ["Ago 2026",["Science comic: How does diabetes damage the lungs, and how can we stop it?","Cómic de divulgación: ¿Cómo la diabetes daña los pulmones y cómo podemos detenerlo?"],"#press"]];
 
 let groups={
-"cell-molecular-pathology":{name:["Cellular and Molecular Pathology","Patología Celular y Molecular"],lead:"Dr. Ángelo Sebastián Torres Arévalo",photo:"img/torres.jpg",init:"ÁT",color:"#004F45",
+"cell-molecular-pathology":{name:["Cellular and Molecular Pathology","Patología Celular y Molecular"],lead:"Dr. Ángelo Sebastián Torres Arévalo",photo:"img/torres.jpg",init:"ÁT",color:"#22334F",
 role:["Group leader · Associate Professor · President, CICUA-UST","Líder del grupo · Profesor Asociado · Presidente CICUA-UST"],mail:"atorres32@santotomas.cl",
 desc:["We study how adenosine receptor signaling (A2B and A3) controls inflammation, macrophage polarization and fibrotic remodeling in diabetic lung and kidney disease, using animal models, primary macrophages, flow cytometry, histopathology, RNA-seq and lung and kidney organoids.",
 "Estudiamos cómo la señalización de los receptores de adenosina (A2B y A3) controla la inflamación, la polarización de macrófagos y la remodelación fibrótica en la enfermedad pulmonar y renal diabética, con modelos animales, macrófagos primarios, citometría de flujo, histopatología, RNA-seq y organoides de pulmón y riñón."],
@@ -324,7 +324,7 @@ students:[[2024,"Adolfo Heyer",["Urinary adenosine and plasma SDMA as markers of
 [2022,"Pablo Fraser",["Macrophage infiltration and anti-fibrotic lung effect of in vivo A2B adenosine receptor antagonism in diabetic rats","Evaluación de la infiltración de macrófagos y el efecto antifibrótico pulmonar del antagonismo farmacológico in vivo del receptor de adenosina A2B en ratas diabéticas"]],
 [2022,"Pedro Sáez",["Ultrasound and radiographic findings in obese and/or diabetic cats seen at veterinary clinics in Talca and Valdivia","Estudio de alteraciones imagenológicas, mediante ecografías y radiografía, en gatos obesos y/o diabéticos evaluados en clínicas veterinarias de las ciudades de Talca y Valdivia"]]],
 note:["Alumni from the leader's CV (DVM theses, 2022–2024). Current members and 2025–2026 students to be added.","Exalumnos tomados del CV del líder (memorias de título, 2022–2024). Faltan integrantes actuales y estudiantes 2025–2026."]},
-"reproductive-physiology":{name:["Reproductive Physiology","Fisiología Reproductiva"],lead:"Dra. Lina María Correa Estrada",photo:"img/correa.jpg",init:"LC",color:"#1f7a6c",
+"reproductive-physiology":{name:["Reproductive Physiology","Fisiología Reproductiva"],lead:"Dra. Lina María Correa Estrada",photo:"img/correa.jpg",init:"LC",color:"#46607F",
 role:["Group leader","Líder del grupo"],mail:"lcorrea2@santotomas.cl",desc:["The Reproductive Physiology group studies how sheep respond to water restriction in the Mediterranean dryland of Chile, focusing on reproductive hormones, follicular dynamics and the ovarian renin-angiotensin system. It also develops bioproducts from sheep wool, such as organic soil amendments for agriculture, within a circular economy approach.","El grupo de Fisiología Reproductiva estudia cómo responden los ovinos a la restricción hídrica en el secano mediterráneo de Chile, con foco en las hormonas reproductivas, la dinámica folicular y el sistema renina-angiotensina en el ovario. También desarrolla bioproductos a partir de lana de oveja, como enmiendas orgánicas para suelos agrícolas, dentro de la economía circular."],links:[],students:[],note:["Students and description to be added.","Faltan estudiantes y descripción."]}};
 
 const LK=[[{k:'article',t:['IJMS 2026 · A2BAR antagonism mitigates pulmonary inflammation and fibrosis in diabetic rats','IJMS 2026 · El antagonismo de A2BAR atenúa la inflamación y la fibrosis pulmonar en ratas diabéticas'],u:'https://doi.org/10.3390/ijms27188171'},{k:'news',t:['Science comic: How does diabetes damage the lungs?','Cómic de divulgación: ¿Cómo la diabetes daña los pulmones?'],u:'#press'}],[{k:'article',t:['IJMS 2026 · A2BAR antagonism restores macrophage M1/M2 balance in diabetic rats','IJMS 2026 · El antagonismo de A2BAR restablece el equilibrio M1/M2 de macrófagos en ratas diabéticas'],u:'https://doi.org/10.3390/ijms27188171'},{k:'article',t:['IJMS 2023 · A2BAR antagonism reduces pro-fibrotic M2 macrophage polarization in diabetic nephropathy','IJMS 2023 · El antagonismo de A2BAR reduce la polarización M2 profibrótica de macrófagos en nefropatía diabética'],u:'https://doi.org/10.3390/ijms241310829'}],[{k:'article',t:['IJMS 2026 · A2BAR antagonism in diabetic lung inflammation and fibrosis','IJMS 2026 · Antagonismo de A2BAR en la inflamación y fibrosis pulmonar diabética'],u:'https://doi.org/10.3390/ijms27188171'},{k:'article',t:['Cells 2025 · A2B receptor antagonism and TGF-β signaling in podocytes','Cells 2025 · Antagonismo del receptor A2B y señalización por TGF-β en podocitos'],u:'https://doi.org/10.3390/cells14120890'},{k:'article',t:['Cells 2024 · A2B receptor blockade protects from proteinuria in diabetic rats','Cells 2024 · El bloqueo del receptor A2B protege de la proteinuria en ratas diabéticas'],u:'https://doi.org/10.3390/cells13100846'},{k:'article',t:['IJMS 2023 · A2BAR antagonism and macrophage chemoattractants in diabetic nephropathy','IJMS 2023 · Antagonismo de A2BAR y quimioatrayentes de macrófagos en nefropatía diabética'],u:'https://doi.org/10.3390/ijms241310829'}],[{k:'article',t:['IJMS 2026 · Extracellular matrix and collagen deposition in the diabetic lung','IJMS 2026 · Depósito de matriz extracelular y colágeno en el pulmón diabético'],u:'https://doi.org/10.3390/ijms27188171'},{k:'article',t:['Cells 2025 · TGF-β signaling and fibrogenesis in diabetic glomerulopathy','Cells 2025 · Señalización por TGF-β y fibrogénesis en glomerulopatía diabética'],u:'https://doi.org/10.3390/cells14120890'}],[]];
@@ -436,7 +436,7 @@ function apply(D){
  const [G,M,N,P,V,PR,PT,PJ,PF,GA,TO,RL,RK]=TABLES.map(t=>Array.isArray(D[t])?D[t]:[]);
  if(!G.length)return;
  const old=groups;groups={};
- for(const g of G){const o=old[g.slug]||{init:g.leader.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join(''),color:'#004F45',role:['Group leader','Líder del grupo'],links:[]};
+ for(const g of G){const o=old[g.slug]||{init:g.leader.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join(''),color:'#22334F',role:['Group leader','Líder del grupo'],links:[]};
   groups[g.slug]={...o,bio:g.leader_bio_es||g.leader_bio_en?[g.leader_bio_en||g.leader_bio_es,g.leader_bio_es||g.leader_bio_en]:o.bio,name:[g.name_en,g.name_es],lead:g.leader,mail:g.email,photo:okPhoto(g.photo_url)||o.photo||null,desc:g.desc_en||g.desc_es?[g.desc_en||g.desc_es,g.desc_es||g.desc_en]:o.desc,
    students:[...PF.filter(m=>m.group_slug===g.slug).map(m=>({name:m.full_name,level:m.level,photo:okPhoto(m.photo_url),bio:[m.bio_en||m.bio_es,m.bio_es||m.bio_en],topic:[m.thesis_en||m.thesis_es,m.thesis_es||m.thesis_en],current:true})),...M.filter(m=>m.group_slug===g.slug).map(m=>({year:m.year,name:m.full_name,level:m.level,photo:okPhoto(m.photo_url),topic:[m.topic_en||m.topic_es,m.topic_es||m.topic_en],current:m.is_current}))]}}
  if(N.length)news=N.map(n=>({date:n.published_on||(n.posted_at||'').slice(0,10)||null,label:n.date_label,title:[n.title_en,n.title_es||n.title_en],link:n.link,src:n.source,img:/^https:\/\//.test(n.image_url||'')?n.image_url:null}));
