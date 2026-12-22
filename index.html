@@ -8,6 +8,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#004F45">
+<script>document.documentElement.classList.add('loading');setTimeout(()=>document.documentElement.classList.remove('loading'),1500)</script>
+<style>html.loading body{opacity:0}body{transition:opacity .2s}</style>
 <title>Laboratorio de Ciencias Biomédicas</title>
 <meta name="claude:search" content="Bilingual Spanish and English website of a two-group biomedical sciences research laboratory in a veterinary school, with a news banner, clickable group cards with leaders and students, publications and videos, press notes, members-only protocols and a sign-in for administrators and students. Deep blue and white academic site with an illustrated header. Lab homepage, research group site.">
 <meta name="description" content="Laboratorio de Investigación en Ciencias Biomédicas, Escuela de Medicina Veterinaria, Universidad Santo Tomás, Talca, Chile.">
@@ -429,9 +431,10 @@ if(gov.classList.contains('on'))showGroup(location.hash.slice(1))};
 // fallback students → objects
 for(const g of Object.values(groups))g.students=g.students.map(([y,n,t])=>({year:y,name:n,topic:t,current:false}));
 
-async function load(){try{
- const [G,M,N,P,V,PR,PT,PJ,PF,GA,TO,RL,RK]=await Promise.all([q('groups','select=*&order=sort'),q('members','select=*&order=is_current.desc,year.desc,sort'),q('news','select=*&order=sort,posted_at.desc&limit=12'),
-  q('publications','select=*&order=year.desc,id'),q('videos','select=*&order=created_at.desc'),q('press','select=*&published=eq.true&order=published_on.desc.nullslast'),q('protocols','select=*&order=created_at.desc'),q('projects','select=*&order=sort'),q('profiles','select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name').catch(()=>[]),q('gallery','select=*&order=sort').catch(()=>[]),q('topics','select=*&is_open=eq.true&order=sort').catch(()=>[]),q('research_lines','select=*&order=sort').catch(()=>[]),q('research_links','select=*&order=sort').catch(()=>[])]);
+const TABLES=['groups','members','news','publications','videos','press','protocols','projects','profiles','gallery','topics','research_lines','research_links'];
+function apply(D){
+ const [G,M,N,P,V,PR,PT,PJ,PF,GA,TO,RL,RK]=TABLES.map(t=>Array.isArray(D[t])?D[t]:[]);
+ if(!G.length)return;
  const old=groups;groups={};
  for(const g of G){const o=old[g.slug]||{init:g.leader.replace(/^Dra?\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join(''),color:'#004F45',role:['Group leader','Líder del grupo'],links:[]};
   groups[g.slug]={...o,bio:g.leader_bio_es||g.leader_bio_en?[g.leader_bio_en||g.leader_bio_es,g.leader_bio_es||g.leader_bio_en]:o.bio,name:[g.name_en,g.name_es],lead:g.leader,mail:g.email,photo:okPhoto(g.photo_url)||o.photo||null,desc:g.desc_en||g.desc_es?[g.desc_en||g.desc_es,g.desc_es||g.desc_en]:o.desc,
@@ -445,7 +448,19 @@ async function load(){try{
  if(TO.length)topics=TO.map(x=>({id:x.id,level:[x.level_en||x.level_es,x.level_es||x.level_en],title:[x.title_en,x.title_es||x.title_en],desc:[x.desc_en||x.desc_es,x.desc_es||x.desc_en]}));
  if(RL.length)lines=RL.map(x=>({g:x.group_slug,t:[x.title_en,x.title_es||x.title_en],d:[x.desc_en||x.desc_es,x.desc_es||x.desc_en],links:RK.filter(k=>k.line_id===x.id).map(k=>({k:k.kind,t:[k.label_en||k.label_es,k.label_es],u:k.url}))}));
  if(GA.length)gal=GA.map(g=>({src:okPhoto(g.image_url),cap:[g.caption_en||g.caption_es,g.caption_es||g.caption_en]})).filter(g=>g.src);
- render()}catch(e){console.error('load',e)}}
+ render();if(gov.classList.contains('on'))showGroup(location.hash.slice(1))}
+async function liveData(){
+ const QS={groups:'select=*&order=sort',members:'select=*&order=is_current.desc,year.desc,sort',news:'select=*&order=sort,posted_at.desc&limit=12',publications:'select=*&order=year.desc,id',videos:'select=*&order=created_at.desc',press:'select=*&published=eq.true&order=published_on.desc.nullslast',protocols:'select=*&order=created_at.desc',projects:'select=*&order=sort',profiles:'select=id,full_name,group_slug,level,photo_url,thesis_en,thesis_es,bio_en,bio_es&listed=eq.true&role=eq.student&order=full_name',gallery:'select=*&order=sort',topics:'select=*&is_open=eq.true&order=sort',research_lines:'select=*&order=sort',research_links:'select=*&order=sort'};
+ const opt=new Set(['profiles','gallery','topics','research_lines','research_links']);
+ const vals=await Promise.all(TABLES.map(t=>opt.has(t)?q(t,QS[t]).catch(()=>[]):q(t,QS[t])));
+ const D={};TABLES.forEach((t,i)=>D[t]=vals[i]);return D}
+async function load(){
+ let shown=false;
+ try{const c=JSON.parse(localStorage.getItem('labdata')||'null');if(c&&c.groups){apply(c);shown=true}}catch(e){}
+ if(!shown){try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok){apply(await r.json());shown=true}}catch(e){}}
+ document.documentElement.classList.remove('loading');
+ try{const D=await liveData();apply(D);try{localStorage.setItem('labdata',JSON.stringify(D))}catch(e){}}catch(e){console.error('load',e)}
+ document.documentElement.classList.remove('loading')}
 
 document.addEventListener('submit',async e=>{const f=e.target.closest('form.apply');if(!f)return;e.preventDefault();
  const ok=f.querySelector('.ok'),b=f.querySelector('button');if(f.elements.w.value){ok.textContent=T('fSent');return}
