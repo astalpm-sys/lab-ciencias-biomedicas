@@ -243,7 +243,7 @@ async function table(k,edit){
 function field(n,l,t,v){const id='f_'+n;
  if(t==='bool')return `<label style="display:flex;align-items:center;margin-top:20px"><input id="${id}" type="checkbox" ${v===false?'':'checked'}>${esc(l)}</label>`;
  if(t==='area')return `<div style="grid-column:1/-1"><label for="${id}">${esc(l)}</label><textarea id="${id}">${esc(v)}</textarea></div>`;
- if(t==='group')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">Sin grupo</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(g.name_es)}</option>`).join('')}</select></div>`;
+ if(t==='group')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">Laboratorio general (sin grupo)</option>${groups.map(g=>`<option value="${esc(g.slug)}" ${g.slug===v?'selected':''}>${esc(g.name_es)}</option>`).join('')}</select></div>`;
  if(t==='line')return `<div><label for="${id}">${esc(l)}</label><select id="${id}" required>${rlines.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${esc(x.title_es)}</option>`).join('')}</select></div>`;
  if(t==='kind')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="article" ${v!=='news'?'selected':''}>Artículo</option><option value="news" ${v==='news'?'selected':''}>Noticia</option></select></div>`;
  if(t==='vis')return `<div><label for="${id}">${esc(l)}</label><select id="${id}"><option value="members" ${v!=='public'?'selected':''}>Solo integrantes</option><option value="public" ${v==='public'?'selected':''}>Público</option></select></div>`;
