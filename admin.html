@@ -59,6 +59,7 @@ input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle;margin-rig
 <main id="app"><p class="box narrow">Cargando…</p></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="tools.js?v=1"></script>
 <script>
 {
 const SB_URL='https://ftbpwebfduylulqxdbcp.supabase.co';
@@ -199,14 +200,14 @@ async function start(){head();
 }
 
 function panel(){
- const keys=['profile',...Object.keys(T).filter(k=>me.role==='admin'||T[k].student)];
+ const keys=['profile','tools',...Object.keys(T).filter(k=>me.role==='admin'||T[k].student)];
  if(me.role==='admin')keys.push('applications','accounts');
  if(!keys.includes(tab))tab='profile';
- const lab=k=>k==='applications'?'Postulaciones':k==='accounts'?'Cuentas y solicitudes':k==='profile'?t('profT'):T[k].label;
+ const lab=k=>k==='tools'?LabTools.label(lang):k==='applications'?'Postulaciones':k==='accounts'?'Cuentas y solicitudes':k==='profile'?t('profT'):T[k].label;
  app.innerHTML=`<h1>${t('hello')}, ${esc(me.full_name||me.email)}</h1><p style="color:var(--mute)">${me.role==='admin'?'Administrador':'Estudiante: tus videos y protocolos quedan visibles cuando un administrador los aprueba.'}</p>
  <div class="tabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${esc(lab(k))}</button>`).join('')}</div><div id="pane"></div>`;
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;panel()});
- if(tab==='applications')applications();else if(tab==='accounts')accounts();else if(tab==='profile'){const pane=$q('#pane');pane.innerHTML='<div class="box" id="pfb"></div>';profileForm($q('#pfb'),true)}else table(tab);
+ if(tab==='applications')applications();else if(tab==='accounts')accounts();else if(tab==='tools')LabTools.render($q('#pane'),sb,me,lang);else if(tab==='profile'){const pane=$q('#pane');pane.innerHTML='<div class="box" id="pfb"></div>';profileForm($q('#pfb'),true)}else table(tab);
 }
 async function table(k,edit){
  const c=T[k],pane=document.getElementById('pane'),key=c.key||'id';
