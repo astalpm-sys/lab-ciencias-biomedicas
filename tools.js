@@ -19,7 +19,7 @@ es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música
  sw:'Cronómetro',start:'Iniciar',pause:'Pausar',reset:'Reiniciar',lap:'Vuelta',laps:'Vueltas',
  timers:'Temporizadores',tName:'Nombre (ej. DAB, hematoxilina)',min:'Minutos',sec:'Segundos',add:'Agregar',done:'¡Listo!',notify:'Avisarme con notificación',
  pre:'Rápidos',stop:'Detener',noT:'No hay temporizadores.',keep:'El cronómetro y los temporizadores se guardan en este navegador y siguen corriendo si recargas la página.',
- newEntry:'Nueva entrada',project:'Proyecto o experimento',body:'Registro',search:'Buscar en la bitácora',noLog:'Aún no hay entradas.',
+ newEntry:'Nueva entrada',expDate:'Fecha del experimento',stamp:'Registrada el',edited:'editada el',stampNote:'La fecha y hora de registro se guardan solas al guardar (hora de Chile) y no se pueden cambiar.',project:'Proyecto o experimento',body:'Registro',search:'Buscar en la bitácora',noLog:'Aún no hay entradas.',
  export:'Descargar todo (.txt)',private:'Tu bitácora es privada: solo tú la ves.',
  c1:'Concentración inicial (C1)',v1:'Volumen a tomar (V1)',c2:'Concentración final (C2)',v2:'Volumen final (V2)',
  dilHint:'Completa tres valores y deja vacío el que quieres calcular. Usa las mismas unidades en C1 y C2, y en V1 y V2.',
@@ -40,7 +40,7 @@ en:{tools:'Tools',cal:'Calendar and equipment',watch:'Stopwatch and music',log:'
  sw:'Stopwatch',start:'Start',pause:'Pause',reset:'Reset',lap:'Lap',laps:'Laps',
  timers:'Timers',tName:'Name (e.g. DAB, hematoxylin)',min:'Minutes',sec:'Seconds',add:'Add',done:'Done!',notify:'Notify me',
  pre:'Quick',stop:'Stop',noT:'No timers.',keep:'The stopwatch and timers are kept in this browser and keep running if you reload the page.',
- newEntry:'New entry',project:'Project or experiment',body:'Notes',search:'Search the logbook',noLog:'No entries yet.',
+ newEntry:'New entry',expDate:'Experiment date',stamp:'Recorded on',edited:'edited on',stampNote:'The date and time of the record are saved automatically when you save (Chile time) and cannot be changed.',project:'Project or experiment',body:'Notes',search:'Search the logbook',noLog:'No entries yet.',
  export:'Download all (.txt)',private:'Your logbook is private: only you can see it.',
  c1:'Starting concentration (C1)',v1:'Volume to take (V1)',c2:'Final concentration (C2)',v2:'Final volume (V2)',
  dilHint:'Fill in three values and leave empty the one to calculate. Use the same units for C1 and C2, and for V1 and V2.',
@@ -200,30 +200,31 @@ function watch(el){
  },50);
 }
 /* ---------- Bitácora ---------- */
+const cl=iso=>new Date(iso).toLocaleString(lang==='en'?'en-US':'es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 async function logbook(el){
- const {data,error}=await sb.from('logbook').select('*').eq('owner',me.id).order('entry_date',{ascending:false}).order('id',{ascending:false});
+ const {data,error}=await sb.from('logbook').select('*').eq('owner',me.id).order('created_at',{ascending:false});
  if(error){say(el,t('errRead')+error.message,1);return}
  const rows=data||[];
  el.innerHTML=`<p class="tl-mute">${esc(t('private'))}</p><div class="row" style="margin-top:0"><button class="btn" type="button" id="lb-n">${esc(t('newEntry'))}</button>${rows.length?`<button class="btn q" type="button" id="lb-x">${esc(t('export'))}</button>`:''}</div>
  <div id="lb-f"></div><label for="lb-q">${esc(t('search'))}</label><input id="lb-q" type="search"><div class="list" id="lb-l" style="margin-top:12px"></div>`;
  const draw=q=>{q=(q||'').toLowerCase();const l=rows.filter(r=>!q||[r.title,r.project,r.body].join(' ').toLowerCase().includes(q));
-  el.querySelector('#lb-l').innerHTML=l.length?l.map(r=>`<div class="tl-e"><div class="item" style="padding:0;border:0;background:none"><div><b>${esc(r.entry_date)} · ${esc(r.title)}</b>${r.project?`<small>${esc(r.project)}</small>`:''}</div><div class="row" style="margin:0"><button class="btn q" type="button" data-le="${r.id}">${esc(t('edit'))}</button><button class="btn d" type="button" data-ld="${r.id}">${esc(t('del'))}</button></div></div>${r.body?`<pre>${esc(r.body)}</pre>`:''}</div>`).join(''):`<p class="tl-mute">${esc(t('noLog'))}</p>`;
+  el.querySelector('#lb-l').innerHTML=l.length?l.map(r=>`<div class="tl-e"><div class="item" style="padding:0;border:0;background:none"><div><small style="color:var(--ink);font-weight:600">🕒 ${esc(t('stamp'))} ${esc(cl(r.created_at))}${new Date(r.updated_at)-new Date(r.created_at)>60000?' · '+esc(t('edited'))+' '+esc(cl(r.updated_at)):''}</small><b>${esc(r.title)}</b><small>${esc(t('expDate'))}: ${esc(r.entry_date)}</small>${r.project?`<small>${esc(r.project)}</small>`:''}</div><div class="row" style="margin:0"><button class="btn q" type="button" data-le="${r.id}">${esc(t('edit'))}</button><button class="btn d" type="button" data-ld="${r.id}">${esc(t('del'))}</button></div></div>${r.body?`<pre>${esc(r.body)}</pre>`:''}</div>`).join(''):`<p class="tl-mute">${esc(t('noLog'))}</p>`;
   el.querySelectorAll('[data-le]').forEach(b=>b.onclick=()=>form(rows.find(r=>String(r.id)===b.dataset.le)));
   el.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('logbook').delete().eq('id',b.dataset.ld);if(error){say(el.querySelector('#lb-f'),t('err')+error.message,1);return}logbook(el)})};
  const form=r=>{const f=el.querySelector('#lb-f');
-  f.innerHTML=`<div class="grid2"><div><label for="lf-d">${esc(t('date'))}</label><input id="lf-d" type="date" value="${r?r.entry_date:ymd(new Date())}"></div><div><label for="lf-t">${esc(t('evTitle'))}</label><input id="lf-t" maxlength="200" value="${esc(r?r.title:'')}"></div></div>
-  <label for="lf-p">${esc(t('project'))}</label><input id="lf-p" maxlength="200" value="${esc(r?r.project||'':'')}">
+  f.innerHTML=`<div class="grid2"><div><label for="lf-d">${esc(t('expDate'))}</label><input id="lf-d" type="date" value="${r?r.entry_date:ymd(new Date())}"></div><div><label for="lf-t">${esc(t('evTitle'))}</label><input id="lf-t" maxlength="200" value="${esc(r?r.title:'')}"></div></div>
+  <p class="tl-mute" style="margin:10px 0 0">🕒 ${r?esc(t('stamp'))+' '+esc(cl(r.created_at)):esc(t('stampNote'))}</p><label for="lf-p">${esc(t('project'))}</label><input id="lf-p" maxlength="200" value="${esc(r?r.project||'':'')}">
   <label for="lf-b">${esc(t('body'))}</label><textarea id="lf-b" maxlength="20000" style="min-height:200px">${esc(r?r.body||'':'')}</textarea>
   <div class="row"><button class="btn" type="button" id="lf-ok">${esc(t('save'))}</button><button class="btn q" type="button" id="lf-x">${esc(t('cancel'))}</button></div><div id="lf-m"></div>`;
   f.querySelector('#lf-x').onclick=()=>{f.innerHTML=''};
   f.querySelector('#lf-ok').onclick=async()=>{const v=id=>f.querySelector(id).value.trim();
    if(!v('#lf-t')||!v('#lf-d')){say(f.querySelector('#lf-m'),t('err')+t('evTitle')+' / '+t('date'),1);return}
-   const row={entry_date:v('#lf-d'),title:v('#lf-t'),project:v('#lf-p')||null,body:v('#lf-b')||null,updated_at:new Date().toISOString()};
+   const row={entry_date:v('#lf-d'),title:v('#lf-t'),project:v('#lf-p')||null,body:v('#lf-b')||null};
    const {error}=r?await sb.from('logbook').update(row).eq('id',r.id):await sb.from('logbook').insert(row);
    if(error){say(f.querySelector('#lf-m'),t('err')+error.message,1);return}logbook(el)};
   f.querySelector('#lf-t').focus()};
  el.querySelector('#lb-n').onclick=()=>form(null);
- const ex=el.querySelector('#lb-x');if(ex)ex.onclick=()=>{const txt=rows.map(r=>`${r.entry_date} — ${r.title}${r.project?'\n['+r.project+']':''}\n${r.body||''}\n`).join('\n----------------------------------------\n\n');
+ const ex=el.querySelector('#lb-x');if(ex)ex.onclick=()=>{const txt=rows.map(r=>`[${t('stamp')} ${cl(r.created_at)}]\n${r.entry_date} — ${r.title}${r.project?'\n['+r.project+']':''}\n${r.body||''}\n`).join('\n----------------------------------------\n\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='bitacora-'+ymd(new Date())+'.txt';document.body.appendChild(a);a.click();a.remove()};
  el.querySelector('#lb-q').oninput=e=>draw(e.target.value);draw('');
 }
