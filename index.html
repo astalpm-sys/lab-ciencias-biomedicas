@@ -175,7 +175,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <nav aria-label="Secciones"><div class="wrap"><a class="brand" href="#groups"><img src="img/emblem-96.png" alt="" width="38" height="38"><b data-k="short">Ciencias Biomédicas</b></a>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks" data-k="menu">Menú</button>
 <div class="scroll" id="navlinks"><a href="#groups" data-k="nGroups">Grupos</a><a href="#news" data-k="news">Noticias</a><a href="#research" data-k="nResearch">Investigación</a><a href="#interns" data-k="nInterns">Pasantes</a><a href="#outputs" data-k="nPubs">Publicaciones</a><a href="#press" data-k="nPress">Prensa</a><a href="#gallery" data-k="nGal">Galería</a><a href="#protocols" data-k="nProt">Protocolos</a><a href="#projects" data-k="nProj">Proyectos</a><a href="#join" data-k="nJoin">Ofertas de tesis</a><a href="#contact" data-k="nContact">Contacto</a></div>
-<button class="nb" id="lang" type="button" aria-label="Change language">EN</button>
+<button class="nb" id="lang" type="button" aria-label="Cambiar idioma / Change language">Idioma</button>
 <a class="nb" href="admin.html" data-k="signin" style="display:inline-flex;align-items:center;text-decoration:none">Ingresar</a></div></nav>
 
 <div class="ticker" role="region" aria-label="News"><div class="wrap">
@@ -411,7 +411,7 @@ const dl=async path=>{const r=await fetch(`${SB_URL}/storage/v1/object/authentic
 let interns=[],nationals=[];
 const render=()=>{
 $('internlist').innerHTML=interns.map(pcard).join('');$('interns').hidden=!interns.length;$('natlist').innerHTML=nationals.map(pcard).join('');$('nationals').hidden=!nationals.length;
-document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'ES':'EN';
+document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'Language':'Idioma';
 document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(v)e.textContent=v});
 document.querySelectorAll('[data-ka]').forEach(e=>{const v=T(e.dataset.ka);if(v)e.alt=v});
 document.title=lang==='en'?'Biomedical Sciences Lab':'Laboratorio de Ciencias Biomédicas';
