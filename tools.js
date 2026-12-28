@@ -7,7 +7,7 @@ const W={
 es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música',log:'Bitácora',dil:'Calculadoras',board:'Avisos',inv:'Inventario',read:'Lecturas',
  book:'Reservar equipo',equip:'Equipo',bookings:'Reservas de equipos',booked:'reservado por',overlap:'Ese equipo ya está reservado en ese horario. Elige otra hora.',endReq:'Indica la hora de término de la reserva.',
  manageEq:'Administrar equipos',eqName:'Nombre en español',eqNameEn:'Nombre en inglés',addEq:'Agregar equipo',hide:'Ocultar',show:'Mostrar',
- music:'Música para concentrarse',ytUrl:'Enlace de YouTube (video o lista)',play:'Reproducir',ytBad:'Pega un enlace de YouTube de un video o una lista.',ytNote:'El enlace queda guardado en este navegador.',
+ music:'Música para concentrarse',ytUrl:'Enlace de YouTube (video o lista)',play:'Reproducir',ytBad:'Pega un enlace de YouTube de un video o una lista.',ytNote:'El enlace queda guardado en este navegador.',ytOpen:'Abrir en YouTube',ytHelp:'Si el video no carga aquí, ábrelo en YouTube. Si tampoco carga en youtube.com, el problema es del navegador o de YouTube: recarga la página, desactiva bloqueadores de anuncios o prueba otro navegador.',
  newAnn:'Nuevo aviso',annTitle:'Título',annBody:'Mensaje',pin:'Fijar arriba',pinned:'Fijado',noAnn:'No hay avisos.',annOnly:'Solo los administradores publican avisos.',
  newItem:'Agregar reactivo',find:'Buscar',item:'Reactivo o insumo',catalog:'Código o catálogo',where:'Ubicación',qty:'Cantidad',status:'Estado',st_ok:'Hay',st_low:'Se está acabando',st_out:'Agotado',updated:'Actualizado por',noInv:'El inventario está vacío.',all:'Todos',
  newRead:'Agregar lectura',rTitle:'Título del artículo',rUrl:'Enlace (https://)',rRef:'Autores, revista y año',comments:'Comentarios',addCom:'Comentar',comment:'Tu comentario',noRead:'Aún no hay lecturas.',open:'Abrir',
@@ -28,7 +28,7 @@ es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música
 en:{tools:'Tools',cal:'Calendar and equipment',watch:'Stopwatch and music',log:'Logbook',dil:'Calculators',board:'Notices',inv:'Inventory',read:'Readings',
  book:'Book equipment',equip:'Equipment',bookings:'Equipment bookings',booked:'booked by',overlap:'That equipment is already booked at that time. Pick another time.',endReq:'Set the end time of the booking.',
  manageEq:'Manage equipment',eqName:'Name in Spanish',eqNameEn:'Name in English',addEq:'Add equipment',hide:'Hide',show:'Show',
- music:'Music to focus',ytUrl:'YouTube link (video or playlist)',play:'Play',ytBad:'Paste a YouTube link to a video or playlist.',ytNote:'The link is saved in this browser.',
+ music:'Music to focus',ytUrl:'YouTube link (video or playlist)',play:'Play',ytBad:'Paste a YouTube link to a video or playlist.',ytNote:'The link is saved in this browser.',ytOpen:'Open on YouTube',ytHelp:'If the video does not load here, open it on YouTube. If it does not load on youtube.com either, the problem is the browser or YouTube: reload, turn off ad blockers or try another browser.',
  newAnn:'New notice',annTitle:'Title',annBody:'Message',pin:'Pin to top',pinned:'Pinned',noAnn:'No notices.',annOnly:'Only administrators post notices.',
  newItem:'Add reagent',find:'Search',item:'Reagent or supply',catalog:'Code or catalog number',where:'Location',qty:'Quantity',status:'Status',st_ok:'In stock',st_low:'Running low',st_out:'Out of stock',updated:'Updated by',noInv:'The inventory is empty.',all:'All',
  newRead:'Add reading',rTitle:'Article title',rUrl:'Link (https://)',rRef:'Authors, journal and year',comments:'Comments',addCom:'Comment',comment:'Your comment',noRead:'No readings yet.',open:'Open',
@@ -248,20 +248,30 @@ function dilution(el){
  moreCalcs(el.appendChild(document.createElement('div')));
 }
 /* ---------- Música ---------- */
-function ytEmbed(u){try{const x=new URL(u.trim());const h=x.hostname.replace(/^www\.|^m\./,'');
+function ytParse(u){try{let raw=(u||'').trim();if(!/^https?:\/\//i.test(raw))raw='https://'+raw;const x=new URL(raw);const h=x.hostname.toLowerCase().replace(/^(www|m)\./,'');
  if(!['youtube.com','youtu.be','music.youtube.com','youtube-nocookie.com'].includes(h))return null;
- const list=x.searchParams.get('list');let v=h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');
- if(!v){const m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{6,20})/);if(m)v=m[1]}
- const ok=s=>/^[\w-]{6,64}$/.test(s||'');
- if(ok(list)&&!(v&&ok(v)))return 'https://www.youtube-nocookie.com/embed/videoseries?list='+list;
- if(ok(v))return 'https://www.youtube-nocookie.com/embed/'+v+(ok(list)?'?list='+list:'');return null}catch(e){return null}}
+ const ok=s=>/^[\w-]{6,64}$/.test(s||'');const list=x.searchParams.get('list');
+ let v=h==='youtu.be'?x.pathname.split('/')[1]:x.searchParams.get('v');
+ if(!v){const m=x.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{6,20})/);if(m)v=m[1]}
+ let st=x.searchParams.get('t')||x.searchParams.get('start')||'';
+ if(st){const m=String(st).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);st=m?((+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)):0}
+ return {v:ok(v)?v:'',list:ok(list)&&list!=='WL'&&list!=='LL'?list:'',start:st||0}}catch(e){return null}}
+function ytEmbed(u){const p=ytParse(u);if(!p||(!p.v&&!p.list))return null;
+ const q=new URLSearchParams({rel:'0',playsinline:'1'});try{if(location.origin&&location.origin.startsWith('http'))q.set('origin',location.origin)}catch(e){}
+ if(p.start)q.set('start',p.start);
+ if(p.v){if(p.list)q.set('list',p.list);return 'https://www.youtube.com/embed/'+p.v+'?'+q}
+ q.set('list',p.list);return 'https://www.youtube.com/embed/videoseries?'+q}
+function ytWatch(u){const p=ytParse(u);if(!p)return null;
+ if(p.v)return 'https://www.youtube.com/watch?v='+p.v+(p.list?'&list='+p.list:'')+(p.start?'&t='+p.start+'s':'');
+ return p.list?'https://www.youtube.com/playlist?list='+p.list:null}
 function music(box){
  const saved=LS.get('tl-yt','');
- box.innerHTML=`<h2 style="margin-top:22px">${esc(t('music'))}</h2><label for="yt-u">${esc(t('ytUrl'))}</label><div class="row" style="margin-top:0"><input id="yt-u" style="flex:1 1 260px" placeholder="https://www.youtube.com/…" value="${esc(saved)}"><button class="btn" type="button" id="yt-p">${esc(t('play'))}</button></div><p class="tl-mute">${esc(t('ytNote'))}</p><div id="yt-f"></div>`;
- const show=()=>{const u=box.querySelector('#yt-u').value,src=ytEmbed(u),f=box.querySelector('#yt-f');
+ box.innerHTML=`<h2 style="margin-top:22px">${esc(t('music'))}</h2><label for="yt-u">${esc(t('ytUrl'))}</label><div class="row" style="margin-top:0"><input id="yt-u" style="flex:1 1 260px" placeholder="https://www.youtube.com/watch?v=…" value="${esc(saved)}"><button class="btn" type="button" id="yt-p">${esc(t('play'))}</button></div><p class="tl-mute">${esc(t('ytNote'))}</p><div id="yt-f"></div>`;
+ const show=()=>{const u=box.querySelector('#yt-u').value,src=ytEmbed(u),w=ytWatch(u),f=box.querySelector('#yt-f');
   if(!src){if(u.trim())say(f,t('ytBad'),1);else f.innerHTML='';return}
-  LS.set('tl-yt',u.trim());f.innerHTML=`<div style="position:relative;aspect-ratio:16/9;max-width:720px"><iframe src="${esc(src)}" title="${esc(t('music'))}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`};
- box.querySelector('#yt-p').onclick=show;if(saved)show();
+  LS.set('tl-yt',u.trim());
+  f.innerHTML=`<div style="position:relative;aspect-ratio:16/9;max-width:720px;background:#0D1424;border-radius:10px"><iframe src="${esc(src)}" title="${esc(t('music'))}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="row" style="margin-top:10px;align-items:center"><a class="btn q" href="${esc(w)}" target="_blank" rel="noopener">${esc(t('ytOpen'))}</a><span class="tl-mute" style="flex:1 1 260px">${esc(t('ytHelp'))}</span></p>`};
+ box.querySelector('#yt-p').onclick=show;box.querySelector('#yt-u').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();show()}});if(saved)show();
 }
 /* ---------- Más calculadoras ---------- */
 const UN={mass:{kg:1e3,g:1,mg:1e-3,'µg':1e-6,ng:1e-9},vol:{L:1,mL:1e-3,'µL':1e-6,nL:1e-9},conc:{M:1,mM:1e-3,'µM':1e-6,nM:1e-9,pM:1e-12}};
