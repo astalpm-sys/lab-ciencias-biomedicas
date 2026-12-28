@@ -17,8 +17,8 @@ es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música
  save:'Guardar',cancel:'Cancelar',del:'Eliminar',edit:'Editar',noEv:'Sin eventos este día.',shared:'compartido',mine:'solo tú',by:'de',
  confirmDel:'¿Eliminar?',err:'No se pudo guardar: ',errRead:'No se pudo leer: ',
  sw:'Cronómetro',start:'Iniciar',pause:'Pausar',reset:'Reiniciar',lap:'Vuelta',laps:'Vueltas',
- timers:'Temporizadores',tName:'Nombre (ej. DAB, hematoxilina)',min:'Minutos',sec:'Segundos',add:'Agregar',done:'¡Listo!',notify:'Avisarme con notificación',
- pre:'Rápidos',stop:'Detener',noT:'No hay temporizadores.',keep:'El cronómetro y los temporizadores se guardan en este navegador y siguen corriendo si recargas la página.',
+ timers:'Temporizadores',tName:'Nombre (ej. DAB, hematoxilina)',min:'Minutos',sec:'Segundos',add:'Agregar',done:'¡Listo!',notify:'Avisarme con notificación',snd:'Sonido de la alarma',sndTest:'Probar',vol:'Volumen',sndRep:'Repetir hasta que la detenga (máx. 1 minuto)',alarmStop:'Detener alarma',s_campana:'Campana',s_digital:'Reloj digital',s_suave:'Acorde suave',s_xilofono:'Xilófono',s_pulsos:'Pulsos',s_sirena:'Sirena',
+ pre:'Rápidos',stop:'Detener',noT:'No hay temporizadores.',keep:'El cronómetro y los temporizadores se guardan en este navegador y siguen corriendo si recargas la página. Para que suene, deja esta pestaña abierta y el sonido del equipo activado; en iPhone y iPad revisa también que no esté en silencio.',
  newEntry:'Nueva entrada',expDate:'Fecha del experimento',stamp:'Registrada el',edited:'editada el',stampNote:'La fecha y hora de registro se guardan solas al guardar (hora de Chile) y no se pueden cambiar.',project:'Proyecto o experimento',body:'Registro',search:'Buscar en la bitácora',noLog:'Aún no hay entradas.',
  export:'Descargar todo (.txt)',private:'Tu bitácora es privada: solo tú la ves.',
  c1:'Concentración inicial (C1)',v1:'Volumen a tomar (V1)',c2:'Concentración final (C2)',v2:'Volumen final (V2)',
@@ -38,8 +38,8 @@ en:{tools:'Tools',cal:'Calendar and equipment',watch:'Stopwatch and music',log:'
  save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',noEv:'No events this day.',shared:'shared',mine:'only you',by:'by',
  confirmDel:'Delete?',err:'Could not save: ',errRead:'Could not load: ',
  sw:'Stopwatch',start:'Start',pause:'Pause',reset:'Reset',lap:'Lap',laps:'Laps',
- timers:'Timers',tName:'Name (e.g. DAB, hematoxylin)',min:'Minutes',sec:'Seconds',add:'Add',done:'Done!',notify:'Notify me',
- pre:'Quick',stop:'Stop',noT:'No timers.',keep:'The stopwatch and timers are kept in this browser and keep running if you reload the page.',
+ timers:'Timers',tName:'Name (e.g. DAB, hematoxylin)',min:'Minutes',sec:'Seconds',add:'Add',done:'Done!',notify:'Notify me',snd:'Alarm sound',sndTest:'Test',vol:'Volume',sndRep:'Repeat until I stop it (max. 1 minute)',alarmStop:'Stop alarm',s_campana:'Bell',s_digital:'Digital clock',s_suave:'Soft chord',s_xilofono:'Xylophone',s_pulsos:'Pulses',s_sirena:'Siren',
+ pre:'Quick',stop:'Stop',noT:'No timers.',keep:'The stopwatch and timers are kept in this browser and keep running if you reload the page. For the alarm to sound, keep this tab open and the device sound on; on iPhone and iPad also check silent mode.',
  newEntry:'New entry',expDate:'Experiment date',stamp:'Recorded on',edited:'edited on',stampNote:'The date and time of the record are saved automatically when you save (Chile time) and cannot be changed.',project:'Project or experiment',body:'Notes',search:'Search the logbook',noLog:'No entries yet.',
  export:'Download all (.txt)',private:'Your logbook is private: only you can see it.',
  c1:'Starting concentration (C1)',v1:'Volume to take (V1)',c2:'Final concentration (C2)',v2:'Final volume (V2)',
@@ -55,7 +55,7 @@ const CSS=`.tl-sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tl-su
 .cal-g .dots{display:flex;gap:3px;flex-wrap:wrap}.cal-g .dot{width:7px;height:7px;border-radius:50%;background:#46607F}.cal-g .dot.s{background:#00897B}.cal-g .dot.b{background:#B26A00;border-radius:2px}
 .tl-big{font:600 clamp(40px,9vw,64px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:.02em;margin:8px 0}
 .tl-tm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.tl-tm b.big{font:600 28px ui-monospace,Menlo,monospace}.tl-tm.fin{border-color:#c62828;background:light-dark(#fdecef,#3a1521)}
+.tl-tm b.big{font:600 28px ui-monospace,Menlo,monospace}.tl-tm.fin{border-color:#c62828;background:light-dark(#fdecef,#3a1521)}.tl-snd{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px}.tl-ring{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);padding:12px 16px;border-radius:12px;background:#c62828;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tlp 1s ease-in-out infinite alternate}.tl-ring .btn{background:#fff;color:#c62828}@keyframes tlp{to{box-shadow:0 0 0 10px rgba(198,40,40,.25)}}@media(prefers-reduced-motion:reduce){.tl-ring{animation:none}}
 .tl-out{font-size:18px;font-weight:600;margin-top:12px}.tl-mute{color:var(--mute);font-size:14px}
 .tl-e{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.tl-e pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
 @media(max-width:560px){.cal-g button{min-height:44px;font-size:13px}}`;
@@ -166,13 +166,46 @@ function eqAdmin(box,calEl){
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tick=null,ac=null;
 function fmt(ms,cs){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60,c=Math.floor(ms/10)%100;return (h?h+':'+pad(m):pad(m))+':'+pad(s)+(cs?'.'+pad(c):'')}
-function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(o=>{const g=ac.createGain(),os=ac.createOscillator();os.frequency.value=880;os.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+o);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+o+.3);os.start(ac.currentTime+o);os.stop(ac.currentTime+o+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+/* Sonidos de alarma con Web Audio (sin archivos) */
+const SOUNDS={
+ campana:[[0,1318.5,1.6,'sine'],[0,2637,0.9,'sine'],[1.0,1318.5,1.6,'sine'],[1.0,2637,0.9,'sine']],
+ digital:[[0,1000,.12,'square'],[.18,1000,.12,'square'],[.36,1000,.12,'square'],[.54,1000,.12,'square'],[1.0,1000,.12,'square'],[1.18,1000,.12,'square'],[1.36,1000,.12,'square'],[1.54,1000,.12,'square']],
+ suave:[[0,523.25,.9,'sine'],[.3,659.25,.9,'sine'],[.6,783.99,1.2,'sine']],
+ xilofono:[[0,783.99,.35,'triangle'],[.2,987.77,.35,'triangle'],[.4,1174.66,.35,'triangle'],[.6,1567.98,.6,'triangle'],[1.1,1174.66,.35,'triangle'],[1.3,1567.98,.7,'triangle']],
+ pulsos:[[0,660,.25,'sawtooth'],[.35,880,.25,'sawtooth'],[.7,660,.25,'sawtooth'],[1.05,880,.25,'sawtooth'],[1.4,660,.25,'sawtooth'],[1.75,880,.25,'sawtooth']],
+ sirena:'siren'
+};
+const SND_KEYS=Object.keys(SOUNDS);
+const sndCfg=()=>{const c=LS.get('tl-snd',{});return {name:SND_KEYS.includes(c.name)?c.name:'campana',vol:typeof c.vol==='number'?Math.min(1,Math.max(0,c.vol)):.8,rep:c.rep!==false}};
+function audioUnlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+ const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0);
+ if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}}catch(e){}}
+function playSound(name,vol){try{audioUnlock();if(!ac)return 0;const t0=ac.currentTime+.05,v=Math.max(.0001,(vol??sndCfg().vol)*.5);const def=SOUNDS[name]||SOUNDS.campana;
+ if(def==='siren'){const os=ac.createOscillator(),g=ac.createGain();os.type='sawtooth';os.frequency.setValueAtTime(600,t0);for(let k=0;k<4;k++){os.frequency.linearRampToValueAtTime(1200,t0+k*.5+.25);os.frequency.linearRampToValueAtTime(600,t0+k*.5+.5)}
+  g.gain.setValueAtTime(v*.6,t0);g.gain.setValueAtTime(v*.6,t0+1.9);g.gain.exponentialRampToValueAtTime(.0001,t0+2);os.connect(g);g.connect(ac.destination);os.start(t0);os.stop(t0+2.05);return 2.1}
+ let end=0;def.forEach(([o,f,d,type])=>{const os=ac.createOscillator(),g=ac.createGain();os.type=type;os.frequency.value=f;const a=t0+o;
+  g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(type==='sine'||type==='triangle'?v:v*.45,a+.015);g.gain.exponentialRampToValueAtTime(.0001,a+d);
+  os.connect(g);g.connect(ac.destination);os.start(a);os.stop(a+d+.05);end=Math.max(end,o+d)});return end+.1}catch(e){return 0}}
+let ringing=null;
+function stopAlarm(){if(ringing){clearInterval(ringing.iv);clearTimeout(ringing.to);ringing=null}try{document.title=document.title.replace(/^⏰ /,'')}catch(e){}
+ document.querySelectorAll('.tl-ring').forEach(x=>x.remove())}
+function ringAlarm(label){const c=sndCfg();stopAlarm();playSound(c.name,c.vol);try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}
+ if(!/^⏰ /.test(document.title))document.title='⏰ '+document.title;
+ if(c.rep){ringing={iv:setInterval(()=>{playSound(sndCfg().name,sndCfg().vol);try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}},2600),to:setTimeout(stopAlarm,60000)}}
+ else ringing={iv:0,to:setTimeout(stopAlarm,8000)};
+ const bar=document.createElement('div');bar.className='tl-ring';bar.setAttribute('role','alert');
+ bar.innerHTML=`<span>⏰ <b>${esc(label)}</b> · ${esc(t('done'))}</span><button class="btn" type="button">${esc(t('alarmStop'))}</button>`;
+ bar.querySelector('button').onclick=stopAlarm;document.body.appendChild(bar)}
+function beep(){ringAlarm('')}
 function watch(el){
  el.innerHTML=`<div class="grid2"><div><h2>${esc(t('sw'))}</h2><div class="tl-big" id="sw-d" aria-live="off">00:00.00</div>
  <div class="row" style="margin-top:4px"><button class="btn" type="button" id="sw-s"></button><button class="btn q" type="button" id="sw-l">${esc(t('lap'))}</button><button class="btn q" type="button" id="sw-r">${esc(t('reset'))}</button></div>
  <div id="sw-laps" style="margin-top:12px"></div></div>
  <div><h2>${esc(t('timers'))}</h2><label for="tm-n">${esc(t('tName'))}</label><input id="tm-n" maxlength="60">
  <div class="grid2"><div><label for="tm-m">${esc(t('min'))}</label><input id="tm-m" type="number" min="0" max="1440" value="5"></div><div><label for="tm-s">${esc(t('sec'))}</label><input id="tm-s" type="number" min="0" max="59" value="0"></div></div>
+ <div class="tl-snd"><label for="snd-n">${esc(t('snd'))}</label><div class="row" style="margin-top:0"><select id="snd-n" style="flex:1 1 160px">${SND_KEYS.map(k=>`<option value="${k}"${k===sndCfg().name?' selected':''}>${esc(t('s_'+k))}</option>`).join('')}</select><button class="btn q" type="button" id="snd-t">▶ ${esc(t('sndTest'))}</button></div>
+ <label for="snd-v">${esc(t('vol'))}</label><input id="snd-v" type="range" min="0" max="100" step="5" value="${Math.round(sndCfg().vol*100)}">
+ <label class="row" style="margin:8px 0 0;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="snd-r" style="width:auto;min-height:0"${sndCfg().rep?' checked':''}> ${esc(t('sndRep'))}</label></div>
  <div class="row"><button class="btn" type="button" id="tm-a">${esc(t('add'))}</button>${'Notification' in window&&Notification.permission==='default'?`<button class="btn q" type="button" id="tm-np">${esc(t('notify'))}</button>`:''}</div>
  <p class="tl-mute" style="margin:12px 0 6px">${esc(t('pre'))}</p><div class="row" style="margin:0">${[1,2,5,10,15,30,45,60].map(n=>`<button class="btn q" type="button" data-pre="${n}">${n} min</button>`).join('')}</div>
  <div class="list" id="tm-l" style="margin-top:14px"></div></div></div><p class="tl-mute" style="margin-top:16px">${esc(t('keep'))}</p>`;
@@ -182,20 +215,25 @@ function watch(el){
  el.querySelector('#sw-s').onclick=()=>{const s=sw();if(s.run){s.acc=now(s);s.run=false}else{s.start=Date.now();s.run=true}LS.set('tl-sw',s);drawSw()};
  el.querySelector('#sw-l').onclick=()=>{const s=sw();if(!now(s))return;s.laps.push(now(s));LS.set('tl-sw',s);drawSw()};
  el.querySelector('#sw-r').onclick=()=>{LS.set('tl-sw',{run:false,start:0,acc:0,laps:[]});drawSw()};
+ if(!window.__tlUnlock){window.__tlUnlock=1;document.addEventListener('pointerdown',audioUnlock,true);document.addEventListener('keydown',audioUnlock,true)}
+ const saveSnd=()=>LS.set('tl-snd',{name:el.querySelector('#snd-n').value,vol:+el.querySelector('#snd-v').value/100,rep:el.querySelector('#snd-r').checked});
+ el.querySelector('#snd-n').onchange=()=>{saveSnd();playSound(el.querySelector('#snd-n').value)};
+ el.querySelector('#snd-v').onchange=saveSnd;el.querySelector('#snd-r').onchange=saveSnd;
+ el.querySelector('#snd-t').onclick=()=>{saveSnd();stopAlarm();playSound(sndCfg().name,sndCfg().vol)};
  const np=el.querySelector('#tm-np');if(np)np.onclick=()=>Notification.requestPermission().then(()=>watch(el));
  const add=(name,ms)=>{if(ms<=0)return;const l=LS.get('tl-tm',[]);l.push({id:Date.now()+Math.random(),name:name||fmt(ms),end:Date.now()+ms,total:ms,fired:false});LS.set('tl-tm',l);drawT()};
  el.querySelector('#tm-a').onclick=()=>{const m=+el.querySelector('#tm-m').value||0,s=+el.querySelector('#tm-s').value||0;add(el.querySelector('#tm-n').value.trim(),(m*60+s)*1000);el.querySelector('#tm-n').value=''};
  el.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>add(el.querySelector('#tm-n').value.trim()||b.dataset.pre+' min',b.dataset.pre*60000));
  const drawT=()=>{const l=LS.get('tl-tm',[]),box=el.querySelector('#tm-l');if(!box)return;
   box.innerHTML=l.length?l.map(x=>`<div class="tl-tm" data-id="${x.id}"><div><b class="big" data-left>${fmt(x.end-Date.now())}</b><small style="display:block;color:var(--mute)">${esc(x.name)}</small></div><button class="btn q" type="button" data-rm="${x.id}">${esc(t('stop'))}</button></div>`).join(''):`<p class="tl-mute">${esc(t('noT'))}</p>`;
-  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{LS.set('tl-tm',LS.get('tl-tm',[]).filter(x=>String(x.id)!==b.dataset.rm));drawT()})};
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{stopAlarm();LS.set('tl-tm',LS.get('tl-tm',[]).filter(x=>String(x.id)!==b.dataset.rm));drawT()})};
  drawSw();drawT();music(el.appendChild(document.createElement('div')));
  clearInterval(tick);tick=setInterval(()=>{
   if(!document.body.contains(el)){clearInterval(tick);return}
   const s=sw();const d=el.querySelector('#sw-d');if(d)d.textContent=fmt(now(s),1);
   const l=LS.get('tl-tm',[]);let ch=false;
   l.forEach(x=>{const row=el.querySelector(`[data-id="${x.id}"]`),left=x.end-Date.now();if(row){row.querySelector('[data-left]').textContent=left>0?fmt(left):t('done');row.classList.toggle('fin',left<=0)}
-   if(left<=0&&!x.fired){x.fired=true;ch=true;beep();try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏱ '+x.name,{body:t('done')})}catch(e){}}});
+   if(left<=0&&!x.fired){x.fired=true;ch=true;if(left>-300000)ringAlarm(x.name);try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏰ '+x.name,{body:t('done'),requireInteraction:true,tag:'tl-'+x.id})}catch(e){}}});
   if(ch)LS.set('tl-tm',l);
  },50);
 }
