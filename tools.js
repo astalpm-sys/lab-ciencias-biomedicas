@@ -200,7 +200,7 @@ function watch(el){
  },50);
 }
 /* ---------- Bitácora ---------- */
-const cl=iso=>new Date(iso).toLocaleString(lang==='en'?'en-US':'es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const cl=iso=>new Date(iso).toLocaleString(lang==='en'?'en-US':'es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:lang==='en'?'h12':'h23'});
 async function logbook(el){
  const {data,error}=await sb.from('logbook').select('*').eq('owner',me.id).order('created_at',{ascending:false});
  if(error){say(el,t('errRead')+error.message,1);return}
