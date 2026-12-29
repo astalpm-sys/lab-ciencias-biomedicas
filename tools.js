@@ -426,8 +426,20 @@ async function readings(el){
  el.querySelectorAll('[data-rc]').forEach(b=>b.onclick=async()=>{const ta=el.querySelector('#rc-'+b.dataset.rc),body=ta.value.trim();if(!body)return;
   const {error}=await sb.from('reading_comments').insert({reading_id:+b.dataset.rc,body,author_name:me.full_name||null});if(error){alert(t('err')+error.message);return}readings(el)});
 }
+/* ---------- Clima en Talca (Open-Meteo, sin clave ni ubicación del usuario) ---------- */
+const WMO={0:['☀️','Despejado','Clear'],1:['🌤️','Mayormente despejado','Mainly clear'],2:['⛅','Parcialmente nublado','Partly cloudy'],3:['☁️','Nublado','Overcast'],45:['🌫️','Neblina','Fog'],48:['🌫️','Neblina','Fog'],51:['🌦️','Llovizna','Drizzle'],53:['🌦️','Llovizna','Drizzle'],55:['🌦️','Llovizna','Drizzle'],56:['🌧️','Llovizna helada','Freezing drizzle'],57:['🌧️','Llovizna helada','Freezing drizzle'],61:['🌧️','Lluvia débil','Light rain'],63:['🌧️','Lluvia','Rain'],65:['🌧️','Lluvia intensa','Heavy rain'],66:['🌧️','Lluvia helada','Freezing rain'],67:['🌧️','Lluvia helada','Freezing rain'],71:['🌨️','Nieve débil','Light snow'],73:['🌨️','Nieve','Snow'],75:['❄️','Nieve intensa','Heavy snow'],77:['🌨️','Granizo fino','Snow grains'],80:['🌦️','Chubascos','Showers'],81:['🌦️','Chubascos','Showers'],82:['⛈️','Chubascos fuertes','Heavy showers'],85:['🌨️','Chubascos de nieve','Snow showers'],86:['🌨️','Chubascos de nieve','Snow showers'],95:['⛈️','Tormenta','Thunderstorm'],96:['⛈️','Tormenta con granizo','Thunderstorm with hail'],99:['⛈️','Tormenta con granizo','Thunderstorm with hail']};
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=-35.43&longitude=-71.66&current=temperature_2m,apparent_temperature,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FSantiago&forecast_days=1';
+let wxTimer=null;
+async function weather(el,lng){if(!el)return;const en=lng==='en';
+ if(!document.getElementById('tl-wx-css')){const st=document.createElement('style');st.id='tl-wx-css';st.textContent='.tl-wx{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:4px 0 14px}.tl-wx .e{font-size:28px;line-height:1}.tl-wx b{font-size:24px}.tl-wx small{display:block;color:var(--mute)}';document.head.appendChild(st)}
+ const draw=d=>{const c=d.current||{},dl=d.daily||{},w=WMO[c.weather_code]||['🌡️','',''];const ic=c.is_day===0&&c.weather_code<=1?'🌙':w[0];
+  const r=v=>Math.round(v);el.innerHTML=`<div class="tl-wx" role="status" aria-label="${en?'Weather in Talca':'Clima en Talca'}"><span class="e" aria-hidden="true">${ic}</span><div><b>${r(c.temperature_2m)}°C</b> <span>${esc(en?'Talca':'Talca')} · ${esc(w[en?2:1])}</span><small>${en?'Feels like':'Sensación'} ${r(c.apparent_temperature)}°C · ${en?'Max':'Máx.'} ${r(dl.temperature_2m_max[0])}°C · ${en?'Min':'Mín.'} ${r(dl.temperature_2m_min[0])}°C</small></div></div>`};
+ try{const cached=JSON.parse(sessionStorage.getItem('tl-wx')||'null');if(cached&&Date.now()-cached.at<15*60000){draw(cached.d)}else{
+  const res=await fetch(WX_URL);if(!res.ok)throw 0;const d=await res.json();if(!d||!d.current||typeof d.current.temperature_2m!=='number')throw 0;
+  try{sessionStorage.setItem('tl-wx',JSON.stringify({at:Date.now(),d}))}catch(e){}draw(d)}}catch(e){el.innerHTML=''}
+ clearTimeout(wxTimer);wxTimer=setTimeout(()=>{if(document.body.contains(el)){try{sessionStorage.removeItem('tl-wx')}catch(e){}weather(el,lng)}},15*60000)}
 function renderRepo(pane,client,profile,lng){sb=client;me=profile;lang=lng==='en'?'en':'es';root=pane;
  if(!document.getElementById('tl-css')){const st=document.createElement('style');st.id='tl-css';st.textContent=CSS;document.head.appendChild(st)}
  pane.innerHTML='<div id="tl-body"></div>';images(pane.querySelector('#tl-body'))}
-window.LabTools={render,renderRepo,label:l=>W[l==='en'?'en':'es'].tools,repoLabel:l=>W[l==='en'?'en':'es'].repo};
+window.LabTools={render,renderRepo,weather,label:l=>W[l==='en'?'en':'es'].tools,repoLabel:l=>W[l==='en'?'en':'es'].repo};
 })();
