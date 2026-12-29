@@ -4,7 +4,7 @@
 (function(){
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W={
-es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música',log:'Bitácora',dil:'Calculadoras',board:'Avisos',inv:'Inventario',read:'Lecturas',
+es:{img:'Mis imágenes',imgH:'Imágenes en Google Drive',driveParent:'Carpeta del laboratorio',openParent:'Abrir carpeta del laboratorio',openMine:'Abrir mi carpeta',myFolder:'Enlace de mi carpeta',saveLink:'Guardar enlace',noParent:'El administrador aún no agregó la carpeta del laboratorio.',noMine:'Aún no has guardado el enlace de tu carpeta.',badDrive:'Pega un enlace de Google Drive (empieza con https://drive.google.com/).',savedOk:'Guardado.',allFolders:'Carpetas de los integrantes',noFolder:'Sin carpeta',parentAdmin:'Enlace de la carpeta del laboratorio (solo administradores)',imgSteps:'Cómo ordenar tus imágenes',imgS1:'Abre la carpeta del laboratorio (necesitas que el Dr. Torres te la comparta con tu correo de Google).',imgS2:'Dentro, crea una carpeta con tu nombre y apellido, por ejemplo «Maria_Jaramillo».',imgS3:'Copia el enlace de tu carpeta (Compartir → Copiar enlace) y pégalo aquí abajo.',imgS4:'Dentro de tu carpeta, crea una subcarpeta por experimento con el formato AAAA-MM-DD_experimento_muestra, por ejemplo «2027-01-15_IHC_pulmon_rata3».',imgS5:'Nombra cada imagen con aumento y número, por ejemplo «HE_20x_01.tif», y guarda los archivos originales sin comprimir.',imgPriv:'Las imágenes quedan en Google Drive, no en esta página. Quién las ve depende de cómo esté compartida la carpeta en Drive.',tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música',log:'Bitácora',dil:'Calculadoras',board:'Avisos',inv:'Inventario',read:'Lecturas',
  book:'Reservar equipo',equip:'Equipo',bookings:'Reservas de equipos',booked:'reservado por',overlap:'Ese equipo ya está reservado en ese horario. Elige otra hora.',endReq:'Indica la hora de término de la reserva.',
  manageEq:'Administrar equipos',eqName:'Nombre en español',eqNameEn:'Nombre en inglés',addEq:'Agregar equipo',hide:'Ocultar',show:'Mostrar',
  music:'Música para concentrarse',ytUrl:'Enlace de YouTube (video o lista)',play:'Reproducir',ytBad:'Pega un enlace de YouTube de un video o una lista.',ytNote:'El enlace queda guardado en este navegador.',ytOpen:'Abrir en YouTube',ytHelp:'Si el video no carga aquí, ábrelo en YouTube. Si tampoco carga en youtube.com, el problema es del navegador o de YouTube: recarga la página, desactiva bloqueadores de anuncios o prueba otro navegador.',
@@ -25,7 +25,7 @@ es:{tools:'Herramientas',cal:'Calendario y equipos',watch:'Cronómetro y música
  dilHint:'Completa tres valores y deja vacío el que quieres calcular. Usa las mismas unidades en C1 y C2, y en V1 y V2.',
  calc:'Calcular',clear:'Limpiar',res:'Resultado',diluent:'Diluyente a agregar',ratio:'Dilución 1:',
  ab:'Anticuerpo (ej. 1:50)',abDil:'Dilución (1:x)',abVol:'Volumen final (µL)',abRes:'Anticuerpo',abHint:'Para anticuerpos: cuánto anticuerpo y cuánto diluyente para un volumen.'},
-en:{tools:'Tools',cal:'Calendar and equipment',watch:'Stopwatch and music',log:'Logbook',dil:'Calculators',board:'Notices',inv:'Inventory',read:'Readings',
+en:{img:'My images',imgH:'Images in Google Drive',driveParent:'Lab folder',openParent:'Open lab folder',openMine:'Open my folder',myFolder:'Link to my folder',saveLink:'Save link',noParent:'The administrator has not added the lab folder yet.',noMine:'You have not saved the link to your folder yet.',badDrive:'Paste a Google Drive link (it starts with https://drive.google.com/).',savedOk:'Saved.',allFolders:'Members’ folders',noFolder:'No folder',parentAdmin:'Link to the lab folder (administrators only)',imgSteps:'How to organize your images',imgS1:'Open the lab folder (Dr. Torres needs to share it with your Google account).',imgS2:'Inside it, create a folder with your first and last name, for example “Maria_Jaramillo”.',imgS3:'Copy your folder link (Share → Copy link) and paste it below.',imgS4:'Inside your folder, create one subfolder per experiment named YYYY-MM-DD_experiment_sample, for example “2027-01-15_IHC_lung_rat3”.',imgS5:'Name each image with magnification and number, for example “HE_20x_01.tif”, and keep the original uncompressed files.',imgPriv:'Images stay in Google Drive, not on this website. Who can see them depends on how the folder is shared in Drive.',tools:'Tools',cal:'Calendar and equipment',watch:'Stopwatch and music',log:'Logbook',dil:'Calculators',board:'Notices',inv:'Inventory',read:'Readings',
  book:'Book equipment',equip:'Equipment',bookings:'Equipment bookings',booked:'booked by',overlap:'That equipment is already booked at that time. Pick another time.',endReq:'Set the end time of the booking.',
  manageEq:'Manage equipment',eqName:'Name in Spanish',eqNameEn:'Name in English',addEq:'Add equipment',hide:'Hide',show:'Show',
  music:'Music to focus',ytUrl:'YouTube link (video or playlist)',play:'Play',ytBad:'Paste a YouTube link to a video or playlist.',ytNote:'The link is saved in this browser.',ytOpen:'Open on YouTube',ytHelp:'If the video does not load here, open it on YouTube. If it does not load on youtube.com either, the problem is the browser or YouTube: reload, turn off ad blockers or try another browser.',
@@ -68,10 +68,10 @@ function render(pane,client,profile,lng){
  sb=client;me=profile;lang=lng==='en'?'en':'es';root=pane;
  if(!document.getElementById('tl-css')){const s=document.createElement('style');s.id='tl-css';s.textContent=CSS;document.head.appendChild(s)}
  try{sub=sessionStorage.getItem('tl-sub')||sub}catch(e){}
- pane.innerHTML=`<div class="box"><div class="tl-sub" role="group" aria-label="${esc(t('tools'))}">${['cal','watch','log','dil','board','inv','read'].map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===sub}">${esc(t(k))}</button>`).join('')}</div><div id="tl-body"></div></div>`;
+ pane.innerHTML=`<div class="box"><div class="tl-sub" role="group" aria-label="${esc(t('tools'))}">${['cal','watch','log','img','dil','board','inv','read'].map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===sub}">${esc(t(k))}</button>`).join('')}</div><div id="tl-body"></div></div>`;
  pane.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sub=b.dataset.s;try{sessionStorage.setItem('tl-sub',sub)}catch(e){}render(pane,sb,me,lang)});
  const body=pane.querySelector('#tl-body');
- ({cal:calendar,watch:watch,log:logbook,dil:dilution,board:board,inv:inventory,read:readings})[sub](body);
+ ({cal:calendar,watch:watch,log:logbook,img:images,dil:dilution,board:board,inv:inventory,read:readings}[sub]||calendar)(body);
 }
 /* ---------- Calendario y reservas de equipos ---------- */
 let view=new Date();view.setDate(1);let sel=ymd(new Date()),evs=[],bks=[],eqs=[];
@@ -236,6 +236,34 @@ function watch(el){
    if(left<=0&&!x.fired){x.fired=true;ch=true;if(left>-300000)ringAlarm(x.name);try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏰ '+x.name,{body:t('done'),requireInteraction:true,tag:'tl-'+x.id})}catch(e){}}});
   if(ch)LS.set('tl-tm',l);
  },50);
+}
+/* ---------- Mis imágenes (Google Drive) ---------- */
+const okDrive=u=>{try{const x=new URL((u||'').trim());return x.protocol==='https:'&&x.hostname==='drive.google.com'&&u.trim().length<=300}catch(e){return false}};
+async function images(el){
+ const adm=me.role==='admin';
+ const [{data:st},{data:mine},{data:all}]=await Promise.all([
+  sb.from('lab_settings').select('key,value').eq('key','drive_parent'),
+  sb.from('profiles').select('id,drive_folder_url').eq('id',me.id),
+  adm?sb.from('profiles').select('id,full_name,role,drive_folder_url').order('full_name'):Promise.resolve({data:[]})]);
+ const parent=(st&&st[0]&&st[0].value)||'',my=(mine&&mine[0]&&mine[0].drive_folder_url)||'';
+ const a=(u,lbl,primary)=>okDrive(u)?`<a class="btn${primary?'':' q'}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl)}</a>`:'';
+ el.innerHTML=`<h2>${esc(t('imgH'))}</h2>
+ <div class="row">${a(my,t('openMine'),1)}${a(parent,t('openParent'),0)}</div>
+ ${parent?'':`<p class="tl-mute">${esc(t('noParent'))}</p>`}${my?'':`<p class="tl-mute">${esc(t('noMine'))}</p>`}
+ <details class="tl-e" style="margin:14px 0"${my?'':' open'}><summary style="cursor:pointer;font-weight:600">${esc(t('imgSteps'))}</summary><ol style="margin:10px 0 0;padding-left:20px;line-height:1.6">${['imgS1','imgS2','imgS3','imgS4','imgS5'].map(k=>`<li>${esc(t(k))}</li>`).join('')}</ol></details>
+ <label for="im-u">${esc(t('myFolder'))}</label><div class="row" style="margin-top:0"><input id="im-u" style="flex:1 1 280px" placeholder="https://drive.google.com/drive/folders/…" value="${esc(my)}"><button class="btn" type="button" id="im-s">${esc(t('saveLink'))}</button></div><div id="im-m"></div>
+ <p class="tl-mute" style="margin-top:12px">${esc(t('imgPriv'))}</p>
+ ${adm?`<h2 style="margin-top:24px">${esc(t('allFolders'))}</h2>
+ <label for="im-p">${esc(t('parentAdmin'))}</label><div class="row" style="margin-top:0"><input id="im-p" style="flex:1 1 280px" placeholder="https://drive.google.com/drive/folders/…" value="${esc(parent)}"><button class="btn" type="button" id="im-ps">${esc(t('saveLink'))}</button></div><div id="im-pm"></div>
+ <div class="list" style="margin-top:12px">${(all||[]).filter(p=>p.role==='student'||p.role==='admin').map(p=>`<div class="item"><div><b>${esc(p.full_name||'—')}</b><small>${okDrive(p.drive_folder_url)?'':esc(t('noFolder'))}</small></div><div class="row" style="margin:0;flex-wrap:nowrap"><input data-pf="${p.id}" style="min-width:180px" placeholder="https://drive.google.com/…" value="${esc(p.drive_folder_url||'')}"><button class="btn q" type="button" data-ps="${p.id}">${esc(t('saveLink'))}</button>${a(p.drive_folder_url,'↗',0)}</div></div>`).join('')}</div>`:''}`;
+ const save=async(id,v,msg)=>{v=v.trim();if(v&&!okDrive(v)){say(msg,t('badDrive'),1);return}
+  const {error}=await sb.from('profiles').update({drive_folder_url:v||null}).eq('id',id);if(error){say(msg,t('err')+error.message,1);return}images(el)};
+ el.querySelector('#im-s').onclick=()=>save(me.id,el.querySelector('#im-u').value,el.querySelector('#im-m'));
+ if(adm){
+  el.querySelector('#im-ps').onclick=async()=>{const v=el.querySelector('#im-p').value.trim(),m=el.querySelector('#im-pm');if(v&&!okDrive(v)){say(m,t('badDrive'),1);return}
+   const {error}=await sb.from('lab_settings').upsert({key:'drive_parent',value:v||null,updated_at:new Date().toISOString()});if(error){say(m,t('err')+error.message,1);return}images(el)};
+  el.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>save(b.dataset.ps,el.querySelector(`[data-pf="${b.dataset.ps}"]`).value,el.querySelector('#im-pm')));
+ }
 }
 /* ---------- Bitácora ---------- */
 const cl=iso=>new Date(iso).toLocaleString(lang==='en'?'en-US':'es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:lang==='en'?'h12':'h23'});
