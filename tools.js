@@ -15,7 +15,7 @@ es:{repo:'Repositorio / Backup',imgH:'Repositorio / Backup en Google Drive',imgL
  today:'Hoy',prev:'Mes anterior',next:'Mes siguiente',days:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
  newEv:'Nuevo evento',evTitle:'Título',date:'Fecha',from:'Desde',to:'Hasta (opcional)',notes:'Notas',share:'Compartir con el laboratorio (lo ven todos los integrantes)',
  save:'Guardar',cancel:'Cancelar',del:'Eliminar',edit:'Editar',noEv:'Sin eventos este día.',shared:'compartido',mine:'solo tú',by:'de',
- confirmDel:'¿Eliminar?',err:'No se pudo guardar: ',errRead:'No se pudo leer: ',
+ confirmDel:'¿Eliminar?',att:'Adjuntos',attAdd:'Adjuntar archivos',attHelp:'Fotos, PDF, Word, Excel, CSV o texto, hasta {mb} MB cada uno. Solo tú puedes abrirlos. Los originales pesados (TIFF grandes, datos crudos) van en «Repositorio / Backup».',attBig:'supera el tope de {mb} MB',attType:'tipo de archivo no permitido',attUp:'Subiendo…',attOpen:'Abrir',attNone:'Sin adjuntos',attSaveFirst:'Los archivos se suben al guardar la entrada.',err:'No se pudo guardar: ',errRead:'No se pudo leer: ',
  sw:'Cronómetro',start:'Iniciar',pause:'Pausar',reset:'Reiniciar',lap:'Vuelta',laps:'Vueltas',
  timers:'Temporizadores',tName:'Nombre (ej. DAB, hematoxilina)',min:'Minutos',sec:'Segundos',add:'Agregar',done:'¡Listo!',notify:'Avisarme con notificación',snd:'Sonido de la alarma',sndTest:'Probar',vol:'Volumen',sndRep:'Repetir hasta que la detenga (máx. 1 minuto)',alarmStop:'Detener alarma',s_campana:'Campana',s_digital:'Reloj digital',s_suave:'Acorde suave',s_xilofono:'Xilófono',s_pulsos:'Pulsos',s_sirena:'Sirena',
  pre:'Rápidos',stop:'Detener',noT:'No hay temporizadores.',keep:'El cronómetro y los temporizadores se guardan en este navegador y siguen corriendo si recargas la página. Para que suene, deja esta pestaña abierta y el sonido del equipo activado; en iPhone y iPad revisa también que no esté en silencio.',
@@ -36,7 +36,7 @@ en:{repo:'Repository / Backup',imgH:'Repository / Backup in Google Drive',imgLea
  today:'Today',prev:'Previous month',next:'Next month',days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
  newEv:'New event',evTitle:'Title',date:'Date',from:'From',to:'To (optional)',notes:'Notes',share:'Share with the lab (all members can see it)',
  save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',noEv:'No events this day.',shared:'shared',mine:'only you',by:'by',
- confirmDel:'Delete?',err:'Could not save: ',errRead:'Could not load: ',
+ confirmDel:'Delete?',att:'Attachments',attAdd:'Attach files',attHelp:'Photos, PDF, Word, Excel, CSV or text, up to {mb} MB each. Only you can open them. Large originals (big TIFFs, raw data) go in “Repository / Backup”.',attBig:'is over the {mb} MB limit',attType:'file type not allowed',attUp:'Uploading…',attOpen:'Open',attNone:'No attachments',attSaveFirst:'Files are uploaded when you save the entry.',err:'Could not save: ',errRead:'Could not load: ',
  sw:'Stopwatch',start:'Start',pause:'Pause',reset:'Reset',lap:'Lap',laps:'Laps',
  timers:'Timers',tName:'Name (e.g. DAB, hematoxylin)',min:'Minutes',sec:'Seconds',add:'Add',done:'Done!',notify:'Notify me',snd:'Alarm sound',sndTest:'Test',vol:'Volume',sndRep:'Repeat until I stop it (max. 1 minute)',alarmStop:'Stop alarm',s_campana:'Bell',s_digital:'Digital clock',s_suave:'Soft chord',s_xilofono:'Xylophone',s_pulsos:'Pulses',s_sirena:'Siren',
  pre:'Quick',stop:'Stop',noT:'No timers.',keep:'The stopwatch and timers are kept in this browser and keep running if you reload the page. For the alarm to sound, keep this tab open and the device sound on; on iPhone and iPad also check silent mode.',
@@ -59,6 +59,7 @@ const CSS=`.tl-sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tl-su
 .tl-out{font-size:18px;font-weight:600;margin-top:12px}.tl-mute{color:var(--mute);font-size:14px}
 .tl-e{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.tl-e pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
 .tl-repo{display:grid;gap:10px;justify-items:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:light-dark(#F4F8FB,#16223a);margin:12px 0}.tl-url{font-size:12px;word-break:break-all;color:var(--mute)}.tl-steps{margin:8px 0 0;padding-left:22px;line-height:1.65}.tl-steps li{margin-bottom:6px}
+.tl-att{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tl-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;max-width:100%}.tl-chip .lnk{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-chip small{color:var(--mute)}.tl-chip .x{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
 @media(max-width:560px){.cal-g button{min-height:44px;font-size:13px}}`;
 let sb,me,lang,root,sub='cal';
 const t=k=>W[lang][k];
@@ -267,29 +268,63 @@ async function images(el){
   el.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>save(b.dataset.ps,el.querySelector(`[data-pf="${b.dataset.ps}"]`).value,el.querySelector('#im-pm')));
  }
 }
+/* ---------- Adjuntos de la bitácora (bucket privado logbook-files) ---------- */
+const ATT_BUCKET='logbook-files',ATT_MB=10;
+const ATT_TYPES=/^(image\/(jpeg|png|webp|gif|tiff|heic|heif)|application\/pdf|text\/(plain|csv)|application\/(msword|vnd\.ms-excel|vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|spreadsheetml\.sheet|presentationml\.presentation)))$/;
+const ATT_EXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',tif:'image/tiff',tiff:'image/tiff',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',txt:'text/plain',csv:'text/csv',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
+const attMime=f=>{const e=(f.name.split('.').pop()||'').toLowerCase();return ATT_TYPES.test(f.type||'')?f.type:(ATT_EXT[e]||f.type||'')};
+const attAccept=Object.keys(ATT_EXT).map(e=>'.'+e).join(',');
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',lang==='en'?'.':',')+' MB';
+const safeName=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.\-]+/g,'_').replace(/_+/g,'_').slice(-120)||'archivo';
+function attCheck(files){const ok=[],bad=[];[...files].forEach(f=>{const m=attMime(f);if(!ATT_TYPES.test(m))bad.push(f.name+': '+t('attType'));else if(f.size>ATT_MB*1048576)bad.push(f.name+': '+t('attBig').replace('{mb}',ATT_MB));else ok.push([f,m])});return {ok,bad}}
+async function attUpload(entryId,list){const errs=[],left=[];let i=0;
+ for(const [f,m] of list){const path=`${me.id}/${entryId}/${Date.now()}-${i++}_${safeName(f.name)}`;
+  /* el tipo viaja en el propio archivo: HEIC y algunos Office llegan sin tipo desde el navegador */
+  const up=await sb.storage.from(ATT_BUCKET).upload(path,new File([f],safeName(f.name),{type:m}),{contentType:m,upsert:false});
+  if(up.error){errs.push(f.name+': '+up.error.message);left.push([f,m]);continue}
+  const {error}=await sb.from('logbook_files').insert({entry_id:entryId,path,name:f.name.slice(0,200),mime:m,size:f.size});
+  if(error){errs.push(f.name+': '+error.message);left.push([f,m]);await sb.storage.from(ATT_BUCKET).remove([path])}}
+ return {errs,left}}
+async function attOpen(path){const w=window.open('about:blank','_blank');const {data,error}=await sb.storage.from(ATT_BUCKET).createSignedUrl(path,60);
+ if(error||!data){if(w)w.close();alert(t('errRead')+(error?error.message:''));return}if(w){w.opener=null;w.location.href=data.signedUrl}else location.href=data.signedUrl}
+async function attRemove(rows){if(!rows.length)return null;const r1=await sb.storage.from(ATT_BUCKET).remove(rows.map(x=>x.path));if(r1.error)return r1.error;
+ const r2=await sb.from('logbook_files').delete().in('id',rows.map(x=>x.id));return r2.error||null}
 /* ---------- Bitácora ---------- */
 const cl=iso=>new Date(iso).toLocaleString(lang==='en'?'en-US':'es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:lang==='en'?'h12':'h23'});
 async function logbook(el){
  const {data,error}=await sb.from('logbook').select('*').eq('owner',me.id).order('created_at',{ascending:false});
  if(error){say(el,t('errRead')+error.message,1);return}
  const rows=data||[];
+ const fa=rows.length?await sb.from('logbook_files').select('id,entry_id,path,name,mime,size').eq('owner',me.id).order('created_at'):{data:[]};
+ if(fa.error){say(el,t('errRead')+fa.error.message,1);return}
+ const files=fa.data||[];const filesOf=id=>files.filter(x=>String(x.entry_id)===String(id));
+ const chips=(id,del)=>{const l=filesOf(id);return l.length?`<div class="tl-att">${l.map(x=>`<span class="tl-chip"><button type="button" class="lnk" data-ao="${x.id}">${/^image\//.test(x.mime||'')?'🖼️':/pdf/.test(x.mime||'')?'📄':'📎'} ${esc(x.name)}</button><small>${esc(kb(x.size||0))}</small>${del?`<button type="button" class="x" aria-label="${esc(t('del'))} ${esc(x.name)}" data-ax="${x.id}">×</button>`:''}</span>`).join('')}</div>`:''};
+ const wireAtt=box=>{box.querySelectorAll('[data-ao]').forEach(b=>b.onclick=()=>{const x=files.find(z=>String(z.id)===b.dataset.ao);if(x)attOpen(x.path)});
+  box.querySelectorAll('[data-ax]').forEach(b=>b.onclick=async()=>{const x=files.find(z=>String(z.id)===b.dataset.ax);if(!x||!confirm(t('confirmDel')))return;const e=await attRemove([x]);if(e){alert(t('err')+e.message);return}files.splice(files.indexOf(x),1);b.closest('.tl-chip').remove()})};
  el.innerHTML=`<p class="tl-mute">${esc(t('private'))}</p><div class="row" style="margin-top:0"><button class="btn" type="button" id="lb-n">${esc(t('newEntry'))}</button>${rows.length?`<button class="btn q" type="button" id="lb-x">${esc(t('export'))}</button>`:''}</div>
  <div id="lb-f"></div><label for="lb-q">${esc(t('search'))}</label><input id="lb-q" type="search"><div class="list" id="lb-l" style="margin-top:12px"></div>`;
  const draw=q=>{q=(q||'').toLowerCase();const l=rows.filter(r=>!q||[r.title,r.project,r.body].join(' ').toLowerCase().includes(q));
-  el.querySelector('#lb-l').innerHTML=l.length?l.map(r=>`<div class="tl-e"><div class="item" style="padding:0;border:0;background:none"><div><small style="color:var(--ink);font-weight:600">🕒 ${esc(t('stamp'))} ${esc(cl(r.created_at))}${new Date(r.updated_at)-new Date(r.created_at)>60000?' · '+esc(t('edited'))+' '+esc(cl(r.updated_at)):''}</small><b>${esc(r.title)}</b><small>${esc(t('expDate'))}: ${esc(r.entry_date)}</small>${r.project?`<small>${esc(r.project)}</small>`:''}</div><div class="row" style="margin:0"><button class="btn q" type="button" data-le="${r.id}">${esc(t('edit'))}</button><button class="btn d" type="button" data-ld="${r.id}">${esc(t('del'))}</button></div></div>${r.body?`<pre>${esc(r.body)}</pre>`:''}</div>`).join(''):`<p class="tl-mute">${esc(t('noLog'))}</p>`;
+  el.querySelector('#lb-l').innerHTML=l.length?l.map(r=>`<div class="tl-e"><div class="item" style="padding:0;border:0;background:none"><div><small style="color:var(--ink);font-weight:600">🕒 ${esc(t('stamp'))} ${esc(cl(r.created_at))}${new Date(r.updated_at)-new Date(r.created_at)>60000?' · '+esc(t('edited'))+' '+esc(cl(r.updated_at)):''}</small><b>${esc(r.title)}</b><small>${esc(t('expDate'))}: ${esc(r.entry_date)}</small>${r.project?`<small>${esc(r.project)}</small>`:''}${chips(r.id,false)}</div><div class="row" style="margin:0"><button class="btn q" type="button" data-le="${r.id}">${esc(t('edit'))}</button><button class="btn d" type="button" data-ld="${r.id}">${esc(t('del'))}</button></div></div>${r.body?`<pre>${esc(r.body)}</pre>`:''}</div>`).join(''):`<p class="tl-mute">${esc(t('noLog'))}</p>`;
+  wireAtt(el.querySelector('#lb-l'));
   el.querySelectorAll('[data-le]').forEach(b=>b.onclick=()=>form(rows.find(r=>String(r.id)===b.dataset.le)));
-  el.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('logbook').delete().eq('id',b.dataset.ld);if(error){say(el.querySelector('#lb-f'),t('err')+error.message,1);return}logbook(el)})};
+  el.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDel')))return;const fe=await attRemove(filesOf(b.dataset.ld));if(fe){say(el.querySelector('#lb-f'),t('err')+fe.message,1);return}const {error}=await sb.from('logbook').delete().eq('id',b.dataset.ld);if(error){say(el.querySelector('#lb-f'),t('err')+error.message,1);return}logbook(el)})};
  const form=r=>{const f=el.querySelector('#lb-f');
   f.innerHTML=`<div class="grid2"><div><label for="lf-d">${esc(t('expDate'))}</label><input id="lf-d" type="date" value="${r?r.entry_date:ymd(new Date())}"></div><div><label for="lf-t">${esc(t('evTitle'))}</label><input id="lf-t" maxlength="200" value="${esc(r?r.title:'')}"></div></div>
   <p class="tl-mute" style="margin:10px 0 0">🕒 ${r?esc(t('stamp'))+' '+esc(cl(r.created_at)):esc(t('stampNote'))}</p><label for="lf-p">${esc(t('project'))}</label><input id="lf-p" maxlength="200" value="${esc(r?r.project||'':'')}">
   <label for="lf-b">${esc(t('body'))}</label><textarea id="lf-b" maxlength="20000" style="min-height:200px">${esc(r?r.body||'':'')}</textarea>
+  <label for="lf-a">${esc(t('attAdd'))}</label>${r?chips(r.id,true):''}<input id="lf-a" type="file" multiple accept="${attAccept}"><p class="tl-mute" style="margin:6px 0 0">${esc(t('attHelp').replace('{mb}',ATT_MB))}${r?'':' '+esc(t('attSaveFirst'))}</p><div id="lf-al" class="tl-mute"></div>
   <div class="row"><button class="btn" type="button" id="lf-ok">${esc(t('save'))}</button><button class="btn q" type="button" id="lf-x">${esc(t('cancel'))}</button></div><div id="lf-m"></div>`;
-  f.querySelector('#lf-x').onclick=()=>{f.innerHTML=''};
+  f.querySelector('#lf-x').onclick=()=>{f.innerHTML=''};wireAtt(f);let pend={ok:[],bad:[]};
+  const showPend=()=>{const c=pend;f.querySelector('#lf-al').innerHTML=c.ok.map(([x])=>'• '+esc(x.name)+' ('+esc(kb(x.size))+')').join('<br>')+(c.bad.length?'<div class="msg e">'+c.bad.map(esc).join('<br>')+'</div>':'')};
+  f.querySelector('#lf-a').onchange=e=>{pend=attCheck(e.target.files);showPend()};
   f.querySelector('#lf-ok').onclick=async()=>{const v=id=>f.querySelector(id).value.trim();
    if(!v('#lf-t')||!v('#lf-d')){say(f.querySelector('#lf-m'),t('err')+t('evTitle')+' / '+t('date'),1);return}
-   const row={entry_date:v('#lf-d'),title:v('#lf-t'),project:v('#lf-p')||null,body:v('#lf-b')||null};
-   const {error}=r?await sb.from('logbook').update(row).eq('id',r.id):await sb.from('logbook').insert(row);
-   if(error){say(f.querySelector('#lf-m'),t('err')+error.message,1);return}logbook(el)};
+   f.querySelector('#lf-ok').disabled=true;const row={entry_date:v('#lf-d'),title:v('#lf-t'),project:v('#lf-p')||null,body:v('#lf-b')||null};
+   const c=pend;if(c.bad.length){f.querySelector('#lf-ok').disabled=false;say(f.querySelector('#lf-m'),c.bad.join(' · '),1);return}
+   const res=r?await sb.from('logbook').update(row).eq('id',r.id).select('id').single():await sb.from('logbook').insert(row).select('id').single();
+   if(res.error){f.querySelector('#lf-ok').disabled=false;say(f.querySelector('#lf-m'),t('err')+res.error.message,1);return}
+   if(c.ok.length){f.querySelector('#lf-ok').disabled=true;say(f.querySelector('#lf-m'),t('attUp'));const {errs,left}=await attUpload(res.data.id,c.ok);if(errs.length){/* la entrada ya quedó guardada: reintentar solo lo que faltó, sin duplicarla */r=r||{...row,id:res.data.id};pend={ok:left,bad:[]};f.querySelector('#lf-a').value='';showPend();say(f.querySelector('#lf-m'),t('err')+errs.join(' · '),1);f.querySelector('#lf-ok').disabled=false;return}}
+   logbook(el)};
   f.querySelector('#lf-t').focus()};
  el.querySelector('#lb-n').onclick=()=>form(null);
  const ex=el.querySelector('#lb-x');if(ex)ex.onclick=()=>{const txt=rows.map(r=>`[${t('stamp')} ${cl(r.created_at)}]\n${r.entry_date} — ${r.title}${r.project?'\n['+r.project+']':''}\n${r.body||''}\n`).join('\n----------------------------------------\n\n');
